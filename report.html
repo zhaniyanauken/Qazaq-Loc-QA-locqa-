@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Grand Mobile × Qazaq Loc QA Report</title>
+  <style>
+    :root {
+      --bg: #0b0f19;
+      --card-bg: #131b2e;
+      --card-border: #1e293b;
+      --text-main: #f1f5f9;
+      --text-muted: #94a3b8;
+      --primary: #0284c7;
+      --primary-glow: rgba(2, 132, 199, 0.25);
+      --accent: #38bdf8;
+      --success: #10b981;
+      --warning: #f59e0b;
+      --danger: #ef4444;
+      --badge-high: #ef4444;
+      --badge-med: #f59e0b;
+      --badge-low: #3b82f6;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; }
+    body { background-color: var(--bg); color: var(--text-main); line-height: 1.5; padding: 24px; min-height: 100vh; }
+    .container { max-width: 1400px; margin: 0 auto; }
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 24px;
+      border-bottom: 1px solid var(--card-border);
+      margin-bottom: 24px;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+    .brand { display: flex; align-items: center; gap: 14px; }
+    .logo-badge {
+      background: linear-gradient(135deg, #0284c7, #38bdf8);
+      color: #fff;
+      font-weight: 800;
+      font-size: 18px;
+      padding: 10px 14px;
+      border-radius: 10px;
+      letter-spacing: 0.5px;
+      box-shadow: 0 0 20px var(--primary-glow);
+    }
+    h1 { font-size: 24px; font-weight: 700; color: #fff; }
+    .subtitle { color: var(--text-muted); font-size: 13px; }
+    .meta-tag { font-size: 12px; color: var(--text-muted); background: #1e293b; padding: 6px 12px; border-radius: 20px; }
+
+    /* KPI Grid */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 16px;
+      margin-bottom: 28px;
+    }
+    .kpi-card {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 12px;
+      padding: 18px 20px;
+      transition: transform 0.2s, border-color 0.2s;
+    }
+    .kpi-card:hover { transform: translateY(-2px); border-color: var(--primary); }
+    .kpi-title { font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px; color: var(--text-muted); }
+    .kpi-value { font-size: 32px; font-weight: 800; margin-top: 6px; }
+    .val-total { color: #fff; }
+    .val-high { color: var(--danger); }
+    .val-med { color: var(--warning); }
+    .val-fix { color: var(--success); }
+
+    /* Controls Bar */
+    .controls {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 12px;
+      padding: 16px 20px;
+      margin-bottom: 24px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      align-items: center;
+    }
+    .search-box {
+      flex: 1;
+      min-width: 260px;
+      position: relative;
+    }
+    .search-box input {
+      width: 100%;
+      background: #0b0f19;
+      border: 1px solid var(--card-border);
+      color: #fff;
+      padding: 10px 14px;
+      border-radius: 8px;
+      font-size: 14px;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+    .search-box input:focus { border-color: var(--primary); box-shadow: 0 0 10px var(--primary-glow); }
+    
+    select {
+      background: #0b0f19;
+      border: 1px solid var(--card-border);
+      color: #fff;
+      padding: 10px 14px;
+      border-radius: 8px;
+      font-size: 14px;
+      outline: none;
+      cursor: pointer;
+    }
+    select:focus { border-color: var(--primary); }
+
+    /* Findings Table */
+    .table-container {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 12px;
+      overflow-x: auto;
+    }
+    table { width: 100%; border-collapse: collapse; text-align: left; }
+    th {
+      background: #172033;
+      padding: 14px 18px;
+      font-size: 12px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: var(--text-muted);
+      border-bottom: 1px solid var(--card-border);
+    }
+    td {
+      padding: 16px 18px;
+      font-size: 14px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+      vertical-align: top;
+    }
+    tr:hover td { background: rgba(255, 255, 255, 0.02); }
+
+    .key-badge {
+      font-family: monospace;
+      font-size: 13px;
+      color: var(--accent);
+      font-weight: 600;
+      word-break: break-all;
+    }
+    .issue-badge {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 6px;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    .sev-high { background: rgba(239, 68, 68, 0.15); color: #ef4444; border: 1px solid rgba(239, 68, 68, 0.3); }
+    .sev-medium { background: rgba(245, 158, 11, 0.15); color: #f59e0b; border: 1px solid rgba(245, 158, 11, 0.3); }
+    .sev-low { background: rgba(59, 130, 246, 0.15); color: #3b82f6; border: 1px solid rgba(59, 130, 246, 0.3); }
+
+    .type-pill {
+      font-size: 12px;
+      font-weight: 600;
+      color: #e2e8f0;
+      margin-bottom: 4px;
+    }
+    .text-box { margin-bottom: 6px; }
+    .text-lbl { font-size: 11px; text-transform: uppercase; color: var(--text-muted); font-weight: 700; }
+    .src-text { color: #94a3b8; }
+    .tgt-text { color: #f87171; font-weight: 500; }
+    .sug-text { color: #34d399; font-weight: 600; }
+    .evidence-box {
+      font-size: 12px;
+      color: #cbd5e1;
+      background: rgba(0, 0, 0, 0.25);
+      padding: 8px 10px;
+      border-radius: 6px;
+      border-left: 3px solid var(--accent);
+      margin-top: 4px;
+    }
+
+    .human-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      background: rgba(16, 185, 129, 0.15);
+      color: #10b981;
+      padding: 2px 8px;
+      border-radius: 4px;
+      font-size: 11px;
+      font-weight: 600;
+    }
+
+    .empty-state {
+      padding: 60px 20px;
+      text-align: center;
+      color: var(--text-muted);
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="brand">
+        <div class="logo-badge">GM × QA</div>
+        <div>
+          <h1>Qazaq Loc QA — Отчет аудита локализации</h1>
+          <div class="subtitle">Grand Mobile • Decentrathon 6.0 • Автономный контроль качества казахского перевода</div>
+        </div>
+      </div>
+      <div class="meta-tag" id="gen-time">Сгенерировано: 2026-10-30 09:28:31 UTC</div>
+    </header>
+
+    <div class="kpi-grid">
+      <div class="kpi-card">
+        <div class="kpi-title">Всего находок</div>
+        <div class="kpi-value val-total" id="kpi-total">0</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-title">Критических (High)</div>
+        <div class="kpi-value val-high" id="kpi-high">0</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-title">Предупреждений (Medium)</div>
+        <div class="kpi-value val-med" id="kpi-med">0</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-title">Готово к исправлению</div>
+        <div class="kpi-value val-fix" id="kpi-suggestions">0</div>
+      </div>
+    </div>
+
+    <div class="controls">
+      <div class="search-box">
+        <input type="text" id="searchInput" placeholder="Поиск по ключу, тексту оригинала, переводу или ошибке...">
+      </div>
+      <select id="typeFilter">
+        <option value="ALL">Все типы ошибок</option>
+        <option value="untranslated">untranslated</option>
+        <option value="same_as_source">same_as_source</option>
+        <option value="placeholder_mismatch">placeholder_mismatch</option>
+        <option value="plural_mismatch">plural_mismatch</option>
+        <option value="glossary_violation">glossary_violation</option>
+        <option value="length_overflow">length_overflow</option>
+        <option value="machine_translation_suspect">machine_translation_suspect</option>
+        <option value="inconsistent_term">inconsistent_term</option>
+        <option value="suffix_harmony">suffix_harmony</option>
+        <option value="orthography">orthography</option>
+        <option value="wrong_language">wrong_language</option>
+      </select>
+      <select id="severityFilter">
+        <option value="ALL">Любая важность</option>
+        <option value="high">High (Критично)</option>
+        <option value="medium">Medium (Средне)</option>
+        <option value="low">Low (Низко)</option>
+      </select>
+    </div>
+
+    <div class="table-container">
+      <table id="findingsTable">
+        <thead>
+          <tr>
+            <th style="width: 220px;">Ключ / Важность</th>
+            <th style="width: 180px;">Тип ошибки</th>
+            <th>Исходник (RU) & Перевод (KK)</th>
+            <th style="width: 280px;">Предложение (Fix) & Обоснование</th>
+            <th style="width: 110px;">Проверка</th>
+          </tr>
+        </thead>
+        <tbody id="findingsBody">
+        </tbody>
+      </table>
+      <div id="emptyState" class="empty-state" style="display: none;">
+        Находок по заданному фильтру не обнаружено.
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const FINDINGS_DATA = [{"key": "audio_settings_btn", "issue_type": "glossary_violation", "severity": "high", "source": "Настройки", "target": "Қондырғылар", "evidence": "Термин 'настройки' из глоссария должен переводиться как 'баптаулар', однако в переводе ('Қондырғылар') этот термин не найден или переведен иначе. Примечание глоссария: Меню параметров графики звука и управления.", "suggestion": "баптаулар", "confidence": 0.93, "reviewed_by_human": true}, {"key": "bank_atm_title", "issue_type": "same_as_source", "severity": "high", "source": "Банкомат", "target": "Банкомат", "evidence": "Строка 'Банкомат' в казахском ARB полностью совпадает с русским исходником. Не является брендом, цифрой или общепринятым сокращением.", "suggestion": "", "confidence": 0.98, "reviewed_by_human": true}, {"key": "bike_rent_action", "issue_type": "glossary_violation", "severity": "high", "source": "Арендовать", "target": "Арендалау", "evidence": "Термин 'арендовать' из глоссария должен переводиться как 'жалға алу', однако в переводе ('Арендалау') этот термин не найден или переведен иначе. Примечание глоссария: Кнопка или действие аренды транспорта.", "suggestion": "жалға алу", "confidence": 0.93, "reviewed_by_human": true}, {"key": "boat_rent_action", "issue_type": "glossary_violation", "severity": "high", "source": "Арендовать", "target": "Прокатқа алу", "evidence": "Термин 'арендовать' из глоссария должен переводиться как 'жалға алу', однако в переводе ('Прокатқа алу') этот термин не найден или переведен иначе. Примечание глоссария: Кнопка или действие аренды транспорта.", "suggestion": "жалға алу", "confidence": 0.93, "reviewed_by_human": true}, {"key": "btn_buy_car", "issue_type": "length_overflow", "severity": "high", "source": "Купить", "target": "Сатып алу батырмасын басыңыз", "evidence": "28 символов против 6 в исходнике, ключ относится к кнопке/вкладке", "suggestion": "Сатып алу", "confidence": 0.95, "reviewed_by_human": true}, {"key": "btn_equip_weapon", "issue_type": "length_overflow", "severity": "high", "source": "Надеть", "target": "Қаруды қолыңызға тағып алыңыз", "evidence": "29 символов против 6 в исходнике, ключ относится к кнопке/вкладке", "suggestion": "Қаруды қолыңызға", "confidence": 0.95, "reviewed_by_human": true}, {"key": "btn_exit_vehicle", "issue_type": "length_overflow", "severity": "high", "source": "Выйти", "target": "Көліктен дереу шығу үшін басыңыз", "evidence": "32 символов против 5 в исходнике, ключ относится к кнопке/вкладке", "suggestion": "Көліктен дереу шығу", "confidence": 0.95, "reviewed_by_human": true}, {"key": "btn_refuel_car", "issue_type": "length_overflow", "severity": "high", "source": "Заправить", "target": "Жанармай құю станциясында толтыру", "evidence": "33 символов против 9 в исходнике, ключ относится к кнопке/вкладке", "suggestion": "Жанармай құю", "confidence": 0.95, "reviewed_by_human": true}, {"key": "btn_repair_car", "issue_type": "length_overflow", "severity": "high", "source": "Починить", "target": "Көлікті шеберханада толық жөндеу", "evidence": "32 символов против 8 в исходнике, ключ относится к кнопке/вкладке", "suggestion": "Көлікті шеберханада", "confidence": 0.95, "reviewed_by_human": true}, {"key": "btn_spawn_enter", "issue_type": "length_overflow", "severity": "high", "source": "Вход", "target": "Сервер әлеміне кіру үшін осында басыңыз", "evidence": "39 символов против 4 в исходнике, ключ относится к кнопке/вкладке", "suggestion": "Сервер әлеміне кіру үшін осында", "confidence": 0.95, "reviewed_by_human": true}, {"key": "chat_settings_btn", "issue_type": "glossary_violation", "severity": "high", "source": "Настройки", "target": "Реттеулер", "evidence": "Термин 'настройки' из глоссария должен переводиться как 'баптаулар', однако в переводе ('Реттеулер') этот термин не найден или переведен иначе. Примечание глоссария: Меню параметров графики звука и управления.", "suggestion": "баптаулар", "confidence": 0.93, "reviewed_by_human": true}, {"key": "common_online_status", "issue_type": "same_as_source", "severity": "high", "source": "Онлайн: {count}/1000", "target": "Онлайн: {count}/1000", "evidence": "Строка 'Онлайн: {count}/1000' в казахском ARB полностью совпадает с русским исходником. Не является брендом, цифрой или общепринятым сокращением.", "suggestion": "", "confidence": 0.98, "reviewed_by_human": true}, {"key": "err_gloss_01_menu", "issue_type": "glossary_violation", "severity": "high", "source": "Вступить во фракцию", "target": "Бөлімге кіру", "evidence": "Термин 'фракция' из глоссария должен переводиться как 'фракция', однако в переводе ('Бөлімге кіру') этот термин не найден или переведен иначе. Примечание глоссария: Игровая фракция (полиция мэрия банда армия). Не переводить как бөлім или ұйым в RP контексте.", "suggestion": "фракция (в контексте 'фракция')", "confidence": 0.93, "reviewed_by_human": true}, {"key": "err_gloss_02_msg", "issue_type": "glossary_violation", "severity": "high", "source": "Создать свою семью", "target": "Өз кланыңызды құру", "evidence": "Термин 'семья' из глоссария должен переводиться как 'отбасы', однако в переводе ('Өз кланыңызды құру') этот термин не найден или переведен иначе. Примечание глоссария: Игровая семья/клан игроков. В сленге допустимо семья в официальном UI отбасы.", "suggestion": "отбасы (в контексте 'семья')", "confidence": 0.93, "reviewed_by_human": true}, {"key": "err_gloss_03_shop", "issue_type": "glossary_violation", "severity": "high", "source": "Купить 1000 Grand Coins", "target": "1000 Үлкен монеталар сатып алу", "evidence": "Термин 'Grand Coins' из глоссария должен переводиться как 'Grand Coins', однако в переводе ('1000 Үлкен монеталар сатып алу') этот термин не найден или переведен иначе. Примечание глоссария: Премиум валюта игры. Запрещено переводить как Үлкен монеталар или Гранд монетасы.", "suggestion": "Grand Coins (в контексте 'Grand Coins')", "confidence": 0.93, "reviewed_by_human": true}, {"key": "err_gloss_04_biz", "issue_type": "glossary_violation", "severity": "high", "source": "Купить прибыльный бизнес", "target": "Табысты кәсіп сатып алу", "evidence": "Термин 'бизнес' из глоссария должен переводиться как 'бизнес', однако в переводе ('Табысты кәсіп сатып алу') этот термин не найден или переведен иначе. Примечание глоссария: Игровой бизнес (АЗС магазин клуб 24/7). В меню и кнопках не заменять на кәсіп.", "suggestion": "бизнес (в контексте 'бизнес')", "confidence": 0.93, "reviewed_by_human": true}, {"key": "err_gloss_05_warn", "issue_type": "glossary_violation", "severity": "high", "source": "Вам выдан варн от администрации", "target": "Әкімшіліктен ескерту алдыңыз", "evidence": "Термин 'варн' из глоссария должен переводиться как 'варн', однако в переводе ('Әкімшіліктен ескерту алдыңыз') этот термин не найден или переведен иначе. Примечание глоссария: Игровое предупреждение администратора с ограничением фракции. Устоявшийся RP сленг не заменять на ескерту.", "suggestion": "варн (в контексте 'варн')", "confidence": 0.93, "reviewed_by_human": true}, {"key": "err_gloss_06_truck", "issue_type": "glossary_violation", "severity": "high", "source": "Арендовать фуру дальнобойщика", "target": "Жүк көлігін жалға алу", "evidence": "Термин 'фура' из глоссария должен переводиться как 'фура', однако в переводе ('Жүк көлігін жалға алу') этот термин не найден или переведен иначе. Примечание глоссария: Грузовой тягач дальнобойщика. Игровой сленг водителей не заменять на жүк көлігі.", "suggestion": "фура (в контексте 'фура')", "confidence": 0.93, "reviewed_by_human": true}, {"key": "err_gloss_07_donate", "issue_type": "glossary_violation", "severity": "high", "source": "Открыть магазин доната", "target": "Қайырымдылық дүкенін ашу", "evidence": "Термин 'донат' из глоссария должен переводиться как 'донат', однако в переводе ('Қайырымдылық дүкенін ашу') этот термин не найден или переведен иначе. Примечание глоссария: Внутриигровой магазин пополнения счета.", "suggestion": "донат (в контексте 'донат')", "confidence": 0.93, "reviewed_by_human": true}, {"key": "err_gloss_08_pass", "issue_type": "glossary_violation", "severity": "high", "source": "Купить премиум баттлпас", "target": "Премиум шайқас рұқсатнамасын алу", "evidence": "Термин 'баттлпас' из глоссария должен переводиться как 'баттлпас', однако в переводе ('Премиум шайқас рұқсатнамасын алу') этот термин не найден или переведен иначе. Примечание глоссария: Сезонный боевой пропуск с наградами.", "suggestion": "баттлпас (в контексте 'баттлпас')", "confidence": 0.93, "reviewed_by_human": true}, {"key": "err_gloss_09_mute", "issue_type": "glossary_violation", "severity": "high", "source": "Вы получили мут чата на 30 минут", "target": "Сіз 30 минутқа чат тыйымын алдыңыз", "evidence": "Термин 'мут' из глоссария должен переводиться как 'мут', однако в переводе ('Сіз 30 минутқа чат тыйымын алдыңыз') этот термин не найден или переведен иначе. Примечание глоссария: Блокировка игрового чата за нарушение правил.", "suggestion": "мут (в контексте 'мут')", "confidence": 0.93, "reviewed_by_human": true}, {"key": "err_gloss_10_gc", "issue_type": "glossary_violation", "severity": "high", "source": "Баланс ГК на счету", "target": "Есепшоттағы алтын теңгелер", "evidence": "Термин 'баланс' из глоссария должен переводиться как 'теңгерім', однако в переводе ('Есепшоттағы алтын теңгелер') этот термин не найден или переведен иначе. Примечание глоссария: Текущий счет игрока в банкомате.", "suggestion": "теңгерім (в контексте 'баланс')", "confidence": 0.93, "reviewed_by_human": true}, {"key": "err_gloss_10_gc", "issue_type": "glossary_violation", "severity": "high", "source": "Баланс ГК на счету", "target": "Есепшоттағы алтын теңгелер", "evidence": "Термин 'ГК' из глоссария должен переводиться как 'ГК', однако в переводе ('Есепшоттағы алтын теңгелер') этот термин не найден или переведен иначе. Примечание глоссария: Игровой сленг для валюты Grand Coins.", "suggestion": "ГК (в контексте 'ГК')", "confidence": 0.93, "reviewed_by_human": true}, {"key": "err_mt_01_click", "issue_type": "machine_translation_suspect", "severity": "medium", "source": "Покупка в один клик", "target": "Бір кликте сатып алу", "evidence": "Калька с русского 'в один клик': обнаружено выражение 'Бір кликте'", "suggestion": "бір басумен сатып алу", "confidence": 0.9, "reviewed_by_human": true}, {"key": "err_mt_03_press", "issue_type": "machine_translation_suspect", "severity": "medium", "source": "Нажмите на экран для продолжения", "target": "Үстіне басыңыз экранның жалғастыру үшін", "evidence": "Калька с русского 'нажмите на': обнаружено выражение 'Үстіне басыңыз'", "suggestion": "басыңыз экранның жалғастыру үшін", "confidence": 0.9, "reviewed_by_human": true}, {"key": "err_mt_05_during", "issue_type": "machine_translation_suspect", "severity": "medium", "source": "Штраф аннулируется в течение дня", "target": "Күн ағымында айыппұл жойылады", "evidence": "Калька с русского 'в течение': обнаружено выражение 'Күн ағымында'", "suggestion": "ішінде айыппұл жойылады", "confidence": 0.9, "reviewed_by_human": true}, {"key": "err_mt_06_mistake", "issue_type": "machine_translation_suspect", "severity": "medium", "source": "Вы были оштрафованы по ошибке", "target": "Сізге қателік бойынша айыппұл салынды", "evidence": "Калька с русского 'по ошибке': обнаружено выражение 'қателік бойынша'", "suggestion": "Сізге қателесіп айыппұл салынды", "confidence": 0.9, "reviewed_by_human": true}, {"key": "err_mt_07_order", "issue_type": "machine_translation_suspect", "severity": "medium", "source": "Занимайте очередь по порядку", "target": "Кезек бойынша тұрыңыздар", "evidence": "Калька с русского 'по очереди': обнаружено выражение 'Кезек бойынша'", "suggestion": "кезекпен тұрыңыздар", "confidence": 0.9, "reviewed_by_human": true}, {"key": "err_mt_08_svo", "issue_type": "machine_translation_suspect", "severity": "medium", "source": "Откройте настройки игры", "target": "Ашыңыз баптауларды ойынның", "evidence": "Неестественный порядок слов для казахского языка (SVO вместо SOV): глагол-сказуемое 'Ашыңыз' вынесен в начало предложения под влиянием русской грамматики.", "suggestion": "баптауларды ойынның ашыңыз", "confidence": 0.86, "reviewed_by_human": true}, {"key": "err_mt_09_svo", "issue_type": "machine_translation_suspect", "severity": "medium", "source": "Выберите ваш сервер", "target": "Таңдаңыз өз серверіңізді", "evidence": "Неестественный порядок слов для казахского языка (SVO вместо SOV): глагол-сказуемое 'Таңдаңыз' вынесен в начало предложения под влиянием русской грамматики.", "suggestion": "өз серверіңізді таңдаңыз", "confidence": 0.86, "reviewed_by_human": true}, {"key": "err_ortho_01_err", "issue_type": "orthography", "severity": "high", "source": "Произошла ошибка соединения", "target": "Байланыс кате орын алды", "evidence": "Слово 'кате' набрано русскими буквами без специфических казахских символов. Правильное написание: 'қате'.", "suggestion": "Байланыс қате орын алды", "confidence": 0.96, "reviewed_by_human": true}, {"key": "err_ortho_02_and", "issue_type": "orthography", "severity": "high", "source": "Полиция и скорая помощь", "target": "Полиция жане жедел жәрдем", "evidence": "Слово 'жане' набрано русскими буквами без специфических казахских символов. Правильное написание: 'және'.", "suggestion": "Полиция және жедел жәрдем", "confidence": 0.96, "reviewed_by_human": true}, {"key": "err_ortho_03_for", "issue_type": "orthography", "severity": "high", "source": "Предметы для тюнинга", "target": "Тюнинг ушин бөлшектер", "evidence": "Слово 'ушин' набрано русскими буквами без специфических казахских символов. Правильное написание: 'үшін'.", "suggestion": "Тюнинг үшін бөлшектер", "confidence": 0.96, "reviewed_by_human": true}, {"key": "err_ortho_04_help", "issue_type": "orthography", "severity": "high", "source": "Скорая помощь в пути", "target": "Жедел комек жолда келеді", "evidence": "Слово 'комек' набрано русскими буквами без специфических казахских символов. Правильное написание: 'көмек'.", "suggestion": "Жедел көмек жолда келеді", "confidence": 0.96, "reviewed_by_human": true}, {"key": "err_ortho_06_fine", "issue_type": "glossary_violation", "severity": "high", "source": "Оплатите неоплаченный штраф", "target": "Төленбеген айыппулды төлеңіз", "evidence": "Термин 'штраф' из глоссария должен переводиться как 'айыппұл', однако в переводе ('Төленбеген айыппулды төлеңіз') этот термин не найден или переведен иначе. Примечание глоссария: Штраф дорожной полиции за превышение скорости или ДТП.", "suggestion": "айыппұл (в контексте 'штраф')", "confidence": 0.93, "reviewed_by_human": true}, {"key": "err_ortho_07_money", "issue_type": "orthography", "severity": "high", "source": "У вас недостаточно денег", "target": "Сізде акша жеткіліксіз", "evidence": "Слово 'акша' набрано русскими буквами без специфических казахских символов. Правильное написание: 'ақша'.", "suggestion": "Сізде ақша жеткіліксіз", "confidence": 0.96, "reviewed_by_human": true}, {"key": "err_ortho_08_last", "issue_type": "orthography", "severity": "high", "source": "Последнее посещение сервера", "target": "Серверге сонгы кіру уақыты", "evidence": "Слово 'сонгы' набрано русскими буквами без специфических казахских символов. Правильное написание: 'соңғы'.", "suggestion": "Серверге соңғы кіру уақыты", "confidence": 0.96, "reviewed_by_human": true}, {"key": "err_ortho_09_retry", "issue_type": "orthography", "severity": "high", "source": "Попробуйте снова через минуту", "target": "Бір минуттан соң кайтадан көріңіз", "evidence": "Слово 'кайтадан' набрано русскими буквами без специфических казахских символов. Правильное написание: 'қайтадан'.", "suggestion": "Бір минуттан соң қайтадан көріңіз", "confidence": 0.96, "reviewed_by_human": true}, {"key": "err_ph_01_msg", "issue_type": "placeholder_mismatch", "severity": "high", "source": "У игрока {name} осталось {count} аптечек", "target": "Ойыншыда {name} бар болғаны {cnt} алғашқы көмек қобдишасы қалды", "evidence": "Отсутствуют в переводе: {count}; Лишние/искаженные в переводе: {cnt}", "suggestion": "Ойыншыда {name} бар болғаны {count} алғашқы көмек қобдишасы қалды", "confidence": 0.98, "reviewed_by_human": true}, {"key": "err_ph_02_msg", "issue_type": "placeholder_mismatch", "severity": "high", "source": "Сервер будет перезагружен через {minutes} минут", "target": "Сервер {min} минуттан кейін қайта жүктеледі", "evidence": "Отсутствуют в переводе: {minutes}; Лишние/искаженные в переводе: {min}", "suggestion": "Сервер {minutes} минуттан кейін қайта жүктеледі", "confidence": 0.98, "reviewed_by_human": true}, {"key": "err_ph_03_msg", "issue_type": "placeholder_mismatch", "severity": "high", "source": "Вы перевели ${amount} игроку {player}", "target": "Сіз ${amount} ақша аудардыңыз", "evidence": "Отсутствуют в переводе: {player}", "suggestion": "Сіз ${amount} ақша аудардыңыз ({player})", "confidence": 0.98, "reviewed_by_human": true}, {"key": "err_ph_04_msg", "issue_type": "placeholder_mismatch", "severity": "high", "source": "Штраф в размере ${cost} оплачен", "target": "Айыппұл төленді: ${price}", "evidence": "Отсутствуют в переводе: {cost}; Лишние/искаженные в переводе: {price}", "suggestion": "Айыппұл төленді: ${cost}", "confidence": 0.98, "reviewed_by_human": true}, {"key": "err_ph_05_msg", "issue_type": "placeholder_mismatch", "severity": "high", "source": "Уровень персонажа повышен до {lvl}!", "target": "Кейіпкер деңгейі {Level} деңгейіне көтерілді!", "evidence": "Отсутствуют в переводе: {lvl}; Лишние/искаженные в переводе: {Level}", "suggestion": "Кейіпкер деңгейі {lvl} деңгейіне көтерілді!", "confidence": 0.98, "reviewed_by_human": true}, {"key": "err_ph_06_msg", "issue_type": "placeholder_mismatch", "severity": "high", "source": "Администратор {admin} выдал вам мут на {time} минут", "target": "Әкімші {admin} сізге мут берді", "evidence": "Отсутствуют в переводе: {time}", "suggestion": "Әкімші {admin} сізге мут берді ({time})", "confidence": 0.98, "reviewed_by_human": true}, {"key": "err_ph_07_msg", "issue_type": "placeholder_mismatch", "severity": "high", "source": "Вы успешно продали бизнес за ${price}", "target": "Сіз бизнесті ${price} бағасына саттыңыз ({extra_id})", "evidence": "Лишние/искаженные в переводе: {extra_id}", "suggestion": "", "confidence": 0.98, "reviewed_by_human": true}, {"key": "err_ph_08_msg", "issue_type": "placeholder_mismatch", "severity": "high", "source": "Игрок {nick} приглашает вас в семью {family}", "target": "Ойыншы {nick} сізді отбасына шақырады {family", "evidence": "Несбалансированные фигурные скобки '{}' в строке перевода", "suggestion": "", "confidence": 0.99, "reviewed_by_human": true}, {"key": "err_ph_09_msg", "issue_type": "placeholder_mismatch", "severity": "high", "source": "До завершения рейса осталось {distance} метров", "target": "Рейстің аяқталуына қалды", "evidence": "Отсутствуют в переводе: {distance}", "suggestion": "Рейстің аяқталуына қалды ({distance})", "confidence": 0.98, "reviewed_by_human": true}, {"key": "err_plur_01_cars", "issue_type": "plural_mismatch", "severity": "high", "source": "{count, plural, =0{Нет автомобилей} one{{count} автомобиль} few{{count} автомобиля} other{{count} автомобилей}}", "target": "{count} автокөлік бар", "evidence": "Исходник использует ICU-форму множественного числа/селектора для {count}, а в переводе ICU-синтаксис отсутствует.", "suggestion": "", "confidence": 0.96, "reviewed_by_human": true}, {"key": "err_plur_02_days", "issue_type": "plural_mismatch", "severity": "high", "source": "{count, plural, one{Остался {count} день} other{Осталось {count} дней}}", "target": "{count, plural, one{Қалды {count} күн}}", "evidence": "В блоке множественного числа ICU для '{count}' отсутствует обязательная форма 'other'", "suggestion": "", "confidence": 0.97, "reviewed_by_human": true}, {"key": "err_plur_03_items", "issue_type": "placeholder_mismatch", "severity": "high", "source": "{count, plural, =0{Пусто} one{{count} предмет} other{{count} предметов}}", "target": "мүкәммалда заттар жоқ", "evidence": "Отсутствуют в переводе: {count}", "suggestion": "мүкәммалда заттар жоқ ({count})", "confidence": 0.98, "reviewed_by_human": true}, {"key": "err_plur_03_items", "issue_type": "plural_mismatch", "severity": "high", "source": "{count, plural, =0{Пусто} one{{count} предмет} other{{count} предметов}}", "target": "мүкәммалда заттар жоқ", "evidence": "Исходник использует ICU-форму множественного числа/селектора для {count}, а в переводе ICU-синтаксис отсутствует.", "suggestion": "", "confidence": 0.96, "reviewed_by_human": true}, {"key": "err_plur_04_players", "issue_type": "placeholder_mismatch", "severity": "high", "source": "{count, plural, one{{count} игрок рядом} other{{count} игроков рядом}}", "target": "{cnt, plural, one{{cnt} ойыншы жақын} other{{cnt} ойыншы жақын}}", "evidence": "Отсутствуют в переводе: {count}; Лишние/искаженные в переводе: {cnt}", "suggestion": "{cnt, plural, one{{count} ойыншы жақын} other{{count} ойыншы жақын}}", "confidence": 0.98, "reviewed_by_human": true}, {"key": "err_plur_04_players", "issue_type": "plural_mismatch", "severity": "high", "source": "{count, plural, one{{count} игрок рядом} other{{count} игроков рядом}}", "target": "{cnt, plural, one{{cnt} ойыншы жақын} other{{cnt} ойыншы жақын}}", "evidence": "Переменная ICU plural не совпадает: в исходнике {'count'}, в переводе {'cnt'}", "suggestion": "", "confidence": 0.95, "reviewed_by_human": true}, {"key": "err_plur_05_warns", "issue_type": "placeholder_mismatch", "severity": "high", "source": "{count, plural, one{{count} предупреждение} other{{count} предупреждений}}", "target": "{count, plural, one{{count} варн}", "evidence": "Несбалансированные фигурные скобки '{}' в строке перевода", "suggestion": "", "confidence": 0.99, "reviewed_by_human": true}, {"key": "err_plur_05_warns", "issue_type": "plural_mismatch", "severity": "high", "source": "{count, plural, one{{count} предупреждение} other{{count} предупреждений}}", "target": "{count, plural, one{{count} варн}", "evidence": "В блоке множественного числа ICU для '{count}' отсутствует обязательная форма 'other'", "suggestion": "", "confidence": 0.97, "reviewed_by_human": true}, {"key": "err_plur_06_coins", "issue_type": "plural_mismatch", "severity": "high", "source": "{count, plural, one{{count} Grand Coin} other{{count} Grand Coins}}", "target": "{count} Grand Coins монеталары", "evidence": "Исходник использует ICU-форму множественного числа/селектора для {count}, а в переводе ICU-синтаксис отсутствует.", "suggestion": "", "confidence": 0.96, "reviewed_by_human": true}, {"key": "err_plur_07_hours", "issue_type": "plural_mismatch", "severity": "high", "source": "{hours, plural, one{{hours} час} few{{hours} часа} other{{hours} часов}}", "target": "{hours, plural, one{{hours} сағат}}", "evidence": "В блоке множественного числа ICU для '{hours}' отсутствует обязательная форма 'other'", "suggestion": "", "confidence": 0.97, "reviewed_by_human": true}, {"key": "err_plur_08_tickets", "issue_type": "plural_mismatch", "severity": "high", "source": "{count, plural, one{{count} билет} other{{count} билетов}}", "target": "{count, plural, =1{{count} билет}}", "evidence": "В блоке множественного числа ICU для '{count}' отсутствует обязательная форма 'other'", "suggestion": "", "confidence": 0.97, "reviewed_by_human": true}, {"key": "err_plur_09_tasks", "issue_type": "placeholder_mismatch", "severity": "high", "source": "{count, plural, one{{count} квест} other{{count} квестов}}", "target": "{tasks, plural, one{{tasks} тапсырма} other{{tasks} тапсырма}}", "evidence": "Отсутствуют в переводе: {count}; Лишние/искаженные в переводе: {tasks}", "suggestion": "{tasks, plural, one{{count} тапсырма} other{{count} тапсырма}}", "confidence": 0.98, "reviewed_by_human": true}, {"key": "err_plur_09_tasks", "issue_type": "plural_mismatch", "severity": "high", "source": "{count, plural, one{{count} квест} other{{count} квестов}}", "target": "{tasks, plural, one{{tasks} тапсырма} other{{tasks} тапсырма}}", "evidence": "Переменная ICU plural не совпадает: в исходнике {'count'}, в переводе {'tasks'}", "suggestion": "", "confidence": 0.95, "reviewed_by_human": true}, {"key": "err_same_01_btn", "issue_type": "same_as_source", "severity": "high", "source": "Настройки графики", "target": "Настройки графики", "evidence": "Строка 'Настройки графики' в казахском ARB полностью совпадает с русским исходником. Не является брендом, цифрой или общепринятым сокращением.", "suggestion": "", "confidence": 0.98, "reviewed_by_human": true}, {"key": "err_same_01_btn", "issue_type": "glossary_violation", "severity": "high", "source": "Настройки графики", "target": "Настройки графики", "evidence": "Термин 'настройки' из глоссария должен переводиться как 'баптаулар', однако в переводе ('Настройки графики') этот термин не найден или переведен иначе. Примечание глоссария: Меню параметров графики звука и управления.", "suggestion": "баптаулар (в контексте 'настройки')", "confidence": 0.93, "reviewed_by_human": true}, {"key": "err_same_02_title", "issue_type": "same_as_source", "severity": "high", "source": "Гараж игрока", "target": "Гараж игрока", "evidence": "Строка 'Гараж игрока' в казахском ARB полностью совпадает с русским исходником. Не является брендом, цифрой или общепринятым сокращением.", "suggestion": "", "confidence": 0.98, "reviewed_by_human": true}, {"key": "err_same_03_action", "issue_type": "same_as_source", "severity": "high", "source": "Купить бизнес", "target": "Купить бизнес", "evidence": "Строка 'Купить бизнес' в казахском ARB полностью совпадает с русским исходником. Не является брендом, цифрой или общепринятым сокращением.", "suggestion": "", "confidence": 0.98, "reviewed_by_human": true}, {"key": "err_same_04_btn", "issue_type": "same_as_source", "severity": "high", "source": "Выйти из игры", "target": "Выйти из игры", "evidence": "Строка 'Выйти из игры' в казахском ARB полностью совпадает с русским исходником. Не является брендом, цифрой или общепринятым сокращением.", "suggestion": "", "confidence": 0.98, "reviewed_by_human": true}, {"key": "err_same_05_lbl", "issue_type": "same_as_source", "severity": "high", "source": "Личный транспорт", "target": "Личный транспорт", "evidence": "Строка 'Личный транспорт' в казахском ARB полностью совпадает с русским исходником. Не является брендом, цифрой или общепринятым сокращением.", "suggestion": "", "confidence": 0.98, "reviewed_by_human": true}, {"key": "err_same_06_msg", "issue_type": "same_as_source", "severity": "high", "source": "Добро пожаловать на сервер Grand Mobile!", "target": "Добро пожаловать на сервер Grand Mobile!", "evidence": "Строка 'Добро пожаловать на сервер Grand Mobile!' в казахском ARB полностью совпадает с русским исходником. Не является брендом, цифрой или общепринятым сокращением.", "suggestion": "", "confidence": 0.98, "reviewed_by_human": true}, {"key": "err_same_07_btn", "issue_type": "same_as_source", "severity": "high", "source": "Сменить скин", "target": "Сменить скин", "evidence": "Строка 'Сменить скин' в казахском ARB полностью совпадает с русским исходником. Не является брендом, цифрой или общепринятым сокращением.", "suggestion": "", "confidence": 0.98, "reviewed_by_human": true}, {"key": "err_same_08_lbl", "issue_type": "same_as_source", "severity": "high", "source": "Список нарушителей", "target": "Список нарушителей", "evidence": "Строка 'Список нарушителей' в казахском ARB полностью совпадает с русским исходником. Не является брендом, цифрой или общепринятым сокращением.", "suggestion": "", "confidence": 0.98, "reviewed_by_human": true}, {"key": "err_same_09_tab", "issue_type": "same_as_source", "severity": "high", "source": "История штрафов", "target": "История штрафов", "evidence": "Строка 'История штрафов' в казахском ARB полностью совпадает с русским исходником. Не является брендом, цифрой или общепринятым сокращением.", "suggestion": "", "confidence": 0.98, "reviewed_by_human": true}, {"key": "err_same_09_tab", "issue_type": "glossary_violation", "severity": "high", "source": "История штрафов", "target": "История штрафов", "evidence": "Термин 'штраф' из глоссария должен переводиться как 'айыппұл', однако в переводе ('История штрафов') этот термин не найден или переведен иначе. Примечание глоссария: Штраф дорожной полиции за превышение скорости или ДТП.", "suggestion": "айыппұл (в контексте 'штраф')", "confidence": 0.93, "reviewed_by_human": true}, {"key": "err_same_10_btn", "issue_type": "same_as_source", "severity": "high", "source": "Оплатить налоги", "target": "Оплатить налоги", "evidence": "Строка 'Оплатить налоги' в казахском ARB полностью совпадает с русским исходником. Не является брендом, цифрой или общепринятым сокращением.", "suggestion": "", "confidence": 0.98, "reviewed_by_human": true}, {"key": "err_suff_01_target", "issue_type": "suffix_harmony", "severity": "high", "source": "Отправляйтесь к {player} для передачи посылки", "target": "{player}-ға сәлемдемені жеткізу үшін барыңыз", "evidence": "Аффикс '-ға' жестко прикреплен к динамическому параметру '{player}'. В казахском языке выбор аффикса зависит от последнего гласного и согласного подставляемого слова. Для игроков с именами противоположного ряда гласных (твердые/мягкие) закон сингармонизма будет нарушен.", "suggestion": "{player} ойыншысына сәлемдемені жеткізу үшін барыңыз", "confidence": 0.98, "reviewed_by_human": true}, {"key": "err_suff_02_name", "issue_type": "suffix_harmony", "severity": "high", "source": "Передать ключи игроку {name}", "target": "Кілттерді {name}-ге беру", "evidence": "Аффикс '-ге' жестко прикреплен к динамическому параметру '{name}'. В казахском языке выбор аффикса зависит от последнего гласного и согласного подставляемого слова. Для игроков с именами противоположного ряда гласных (твердые/мягкие) закон сингармонизма будет нарушен.", "suggestion": "Кілттерді {name} ойыншысына беру", "confidence": 0.98, "reviewed_by_human": true}, {"key": "err_suff_03_nick", "issue_type": "suffix_harmony", "severity": "high", "source": "Автомобиль игрока {nick}", "target": "{nick}-ның көлігі", "evidence": "Аффикс '-ның' жестко прикреплен к динамическому параметру '{nick}'. В казахском языке выбор аффикса зависит от последнего гласного и согласного подставляемого слова. Для игроков с именами противоположного ряда гласных (твердые/мягкие) закон сингармонизма будет нарушен.", "suggestion": "{nick} ойыншысының көлігі", "confidence": 0.98, "reviewed_by_human": true}, {"key": "err_suff_04_target", "issue_type": "suffix_harmony", "severity": "high", "source": "Вы получили перевод от {sender}", "target": "Сіз {sender}-дан ақша аударымын алдыңыз", "evidence": "Аффикс '-дан' жестко прикреплен к динамическому параметру '{sender}'. В казахском языке выбор аффикса зависит от последнего гласного и согласного подставляемого слова. Для игроков с именами противоположного ряда гласных (твердые/мягкие) закон сингармонизма будет нарушен.", "suggestion": "Сіз {sender} ақша аударымын алдыңыз", "confidence": 0.98, "reviewed_by_human": true}, {"key": "err_suff_05_player", "issue_type": "suffix_harmony", "severity": "high", "source": "Полицейский объявил {player} в розыск", "target": "Полиция {player}-ны іздеуге жариялады", "evidence": "Аффикс '-ны' жестко прикреплен к динамическому параметру '{player}'. В казахском языке выбор аффикса зависит от последнего гласного и согласного подставляемого слова. Для игроков с именами противоположного ряда гласных (твердые/мягкие) закон сингармонизма будет нарушен.", "suggestion": "Полиция {player} ойыншысын іздеуге жариялады", "confidence": 0.98, "reviewed_by_human": true}, {"key": "err_suff_06_friend", "issue_type": "suffix_harmony", "severity": "high", "source": "Познакомьтесь с {friend}", "target": "{friend}-мен танысыңыз", "evidence": "Аффикс '-мен' жестко прикреплен к динамическому параметру '{friend}'. В казахском языке выбор аффикса зависит от последнего гласного и согласного подставляемого слова. Для игроков с именами противоположного ряда гласных (твердые/мягкие) закон сингармонизма будет нарушен.", "suggestion": "{friend} ойыншысымен танысыңыз", "confidence": 0.98, "reviewed_by_human": true}, {"key": "err_suff_07_user", "issue_type": "suffix_harmony", "severity": "high", "source": "Позвонить {user}", "target": "{user}-ға қоңырау шалу", "evidence": "Аффикс '-ға' жестко прикреплен к динамическому параметру '{user}'. В казахском языке выбор аффикса зависит от последнего гласного и согласного подставляемого слова. Для игроков с именами противоположного ряда гласных (твердые/мягкие) закон сингармонизма будет нарушен.", "suggestion": "{user} ойыншысына қоңырау шалу", "confidence": 0.98, "reviewed_by_human": true}, {"key": "err_suff_08_lvl", "issue_type": "suffix_harmony", "severity": "high", "source": "Доступно игрокам выше {lvl} уровня", "target": "{lvl}-ден жоғары ойыншыларға қолжетімді", "evidence": "Аффикс '-ден' жестко прикреплен к динамическому параметру '{lvl}'. В казахском языке выбор аффикса зависит от последнего гласного и согласного подставляемого слова. Для игроков с именами противоположного ряда гласных (твердые/мягкие) закон сингармонизма будет нарушен.", "suggestion": "{lvl} деңгейінен жоғары ойыншыларға қолжетімді", "confidence": 0.98, "reviewed_by_human": true}, {"key": "err_suff_09_count", "issue_type": "suffix_harmony", "severity": "high", "source": "Собрать более {count} ящиков", "target": "{count}-дан астам жәшік жинау", "evidence": "Аффикс '-дан' жестко прикреплен к динамическому параметру '{count}'. В казахском языке выбор аффикса зависит от последнего гласного и согласного подставляемого слова. Для игроков с именами противоположного ряда гласных (твердые/мягкие) закон сингармонизма будет нарушен.", "suggestion": "{count} санынан астам жәшік жинау", "confidence": 0.98, "reviewed_by_human": true}, {"key": "err_suff_10_target", "issue_type": "suffix_harmony", "severity": "high", "source": "Следовать за {target}", "target": "{target}-ді бақылау", "evidence": "Аффикс '-ді' жестко прикреплен к динамическому параметру '{target}'. В казахском языке выбор аффикса зависит от последнего гласного и согласного подставляемого слова. Для игроков с именами противоположного ряда гласных (твердые/мягкие) закон сингармонизма будет нарушен.", "suggestion": "{target} ойыншысын бақылау", "confidence": 0.98, "reviewed_by_human": true}, {"key": "err_untrans_01_btn", "issue_type": "untranslated", "severity": "high", "source": "Активировать промокод", "target": "", "evidence": "Ключ полностью отсутствует в целевом файле", "suggestion": "", "confidence": 1.0, "reviewed_by_human": true}, {"key": "err_untrans_02_desc", "issue_type": "untranslated", "severity": "high", "source": "Пополните счет на 500 Grand Coins и получите бонусный кейс.", "target": "", "evidence": "Ключ полностью отсутствует в целевом файле", "suggestion": "", "confidence": 1.0, "reviewed_by_human": true}, {"key": "err_untrans_03_title", "issue_type": "untranslated", "severity": "high", "source": "Ежедневные награды", "target": "", "evidence": "Ключ полностью отсутствует в целевом файле", "suggestion": "", "confidence": 1.0, "reviewed_by_human": true}, {"key": "err_untrans_04_tip", "issue_type": "untranslated", "severity": "high", "source": "Не передавайте пароль от своего аккаунта третьим лицам.", "target": "", "evidence": "Ключ полностью отсутствует в целевом файле", "suggestion": "", "confidence": 1.0, "reviewed_by_human": true}, {"key": "err_untrans_05_btn", "issue_type": "untranslated", "severity": "high", "source": "Покинуть семью", "target": "", "evidence": "Строка перевода пустая или содержит только пробелы", "suggestion": "", "confidence": 1.0, "reviewed_by_human": true}, {"key": "err_untrans_06_msg", "issue_type": "untranslated", "severity": "high", "source": "Вы успешно приобрели автомобиль {car}!", "target": "", "evidence": "Ключ полностью отсутствует в целевом файле", "suggestion": "", "confidence": 1.0, "reviewed_by_human": true}, {"key": "err_untrans_07_lbl", "issue_type": "untranslated", "severity": "high", "source": "Номер лицензии на оружие", "target": "", "evidence": "Ключ полностью отсутствует в целевом файле", "suggestion": "", "confidence": 1.0, "reviewed_by_human": true}, {"key": "err_untrans_08_alert", "issue_type": "untranslated", "severity": "high", "source": "Внимание: низкий заряд аккумулятора автомобиля!", "target": "", "evidence": "Ключ полностью отсутствует в целевом файле", "suggestion": "", "confidence": 1.0, "reviewed_by_human": true}, {"key": "err_untrans_09_tab", "issue_type": "untranslated", "severity": "high", "source": "Черный рынок", "target": "", "evidence": "Ключ полностью отсутствует в целевом файле", "suggestion": "", "confidence": 1.0, "reviewed_by_human": true}, {"key": "err_wlang_01_uz", "issue_type": "wrong_language", "severity": "high", "source": "Нажмите для открытия меню", "target": "Menyuni ochish uchun bosing", "evidence": "Обнаружен текст на узбекском языке в казахском файле локализации: uchun, bosing.", "suggestion": "", "confidence": 0.98, "reviewed_by_human": true}, {"key": "err_wlang_02_uz", "issue_type": "wrong_language", "severity": "high", "source": "Требуется водительское удостоверение", "target": "Haydovchilik guvohnomasi kerak", "evidence": "Обнаружен текст на узбекском языке в казахском файле локализации: kerak.", "suggestion": "", "confidence": 0.98, "reviewed_by_human": true}, {"key": "err_wlang_03_uz", "issue_type": "wrong_language", "severity": "high", "source": "Раздел пуст", "target": "Ushbu bo'lim bo'sh", "evidence": "Обнаружен текст на узбекском языке в казахском файле локализации: bo'lim.", "suggestion": "", "confidence": 0.98, "reviewed_by_human": true}, {"key": "err_wlang_04_uz", "issue_type": "wrong_language", "severity": "high", "source": "Добро пожаловать в игру", "target": "O'yinga xush kelibsiz", "evidence": "Обнаружен текст на узбекском языке в казахском файле локализации: xush, kelibsiz.", "suggestion": "", "confidence": 0.98, "reviewed_by_human": true}, {"key": "err_wlang_05_uz", "issue_type": "wrong_language", "severity": "high", "source": "Сохранить изменения", "target": "O'zgarishlarni saqlash", "evidence": "Обнаружен текст на узбекском языке в казахском файле локализации: saqlash.", "suggestion": "", "confidence": 0.98, "reviewed_by_human": true}, {"key": "err_wlang_06_en", "issue_type": "glossary_violation", "severity": "high", "source": "Настройки", "target": "Settings", "evidence": "Термин 'настройки' из глоссария должен переводиться как 'баптаулар', однако в переводе ('Settings') этот термин не найден или переведен иначе. Примечание глоссария: Меню параметров графики звука и управления.", "suggestion": "баптаулар", "confidence": 0.93, "reviewed_by_human": true}, {"key": "err_wlang_06_en", "issue_type": "wrong_language", "severity": "high", "source": "Настройки", "target": "Settings", "evidence": "В целевом казахском переводе оставлен английский текст 'Settings'", "suggestion": "Баптаулар", "confidence": 0.96, "reviewed_by_human": true}, {"key": "err_wlang_07_en", "issue_type": "wrong_language", "severity": "high", "source": "Подтвердить", "target": "Confirm", "evidence": "В целевом казахском переводе оставлен английский текст 'Confirm'", "suggestion": "Растау", "confidence": 0.96, "reviewed_by_human": true}, {"key": "err_wlang_08_en", "issue_type": "wrong_language", "severity": "high", "source": "Отмена", "target": "Cancel", "evidence": "В целевом казахском переводе оставлен английский текст 'Cancel'", "suggestion": "Бас тарту", "confidence": 0.96, "reviewed_by_human": true}, {"key": "garage_rent_button", "issue_type": "length_overflow", "severity": "high", "source": "Арендовать", "target": "Жалға алу үшін басыңыз", "evidence": "22 символов против 10 в исходнике, ключ относится к кнопке/вкладке", "suggestion": "Жалға алу", "confidence": 0.95, "reviewed_by_human": true}, {"key": "hud_map_btn", "issue_type": "same_as_source", "severity": "high", "source": "Карта", "target": "Карта", "evidence": "Строка 'Карта' в казахском ARB полностью совпадает с русским исходником. Не является брендом, цифрой или общепринятым сокращением.", "suggestion": "", "confidence": 0.98, "reviewed_by_human": true}, {"key": "hud_radio_btn", "issue_type": "same_as_source", "severity": "high", "source": "Рация", "target": "Рация", "evidence": "Строка 'Рация' в казахском ARB полностью совпадает с русским исходником. Не является брендом, цифрой или общепринятым сокращением.", "suggestion": "рация", "confidence": 0.98, "reviewed_by_human": true}, {"key": "hud_report_btn", "issue_type": "same_as_source", "severity": "high", "source": "Репорт", "target": "Репорт", "evidence": "Строка 'Репорт' в казахском ARB полностью совпадает с русским исходником. Не является брендом, цифрой или общепринятым сокращением.", "suggestion": "", "confidence": 0.98, "reviewed_by_human": true}, {"key": "job_taxi_title", "issue_type": "same_as_source", "severity": "high", "source": "Таксопарк", "target": "Таксопарк", "evidence": "Строка 'Таксопарк' в казахском ARB полностью совпадает с русским исходником. Не является брендом, цифрой или общепринятым сокращением.", "suggestion": "", "confidence": 0.98, "reviewed_by_human": true}, {"key": "settings_graphics_tab", "issue_type": "same_as_source", "severity": "high", "source": "Графика", "target": "Графика", "evidence": "Строка 'Графика' в казахском ARB полностью совпадает с русским исходником. Не является брендом, цифрой или общепринятым сокращением.", "suggestion": "", "confidence": 0.98, "reviewed_by_human": true}, {"key": "settings_screen_header", "issue_type": "glossary_violation", "severity": "high", "source": "Настройки", "target": "Параметрлер", "evidence": "Термин 'настройки' из глоссария должен переводиться как 'баптаулар', однако в переводе ('Параметрлер') этот термин не найден или переведен иначе. Примечание глоссария: Меню параметров графики звука и управления.", "suggestion": "баптаулар", "confidence": 0.93, "reviewed_by_human": true}, {"key": "tab_faq_help", "issue_type": "length_overflow", "severity": "high", "source": "Помощь", "target": "Ойыншыларға көмек көрсету бөлімі", "evidence": "32 символов против 6 в исходнике, ключ относится к кнопке/вкладке", "suggestion": "Ойыншыларға көмек", "confidence": 0.95, "reviewed_by_human": true}, {"key": "tab_tuning_menu", "issue_type": "length_overflow", "severity": "high", "source": "Тюнинг", "target": "Автокөлікті тюнингтеу және жақсарту", "evidence": "35 символов против 6 в исходнике, ключ относится к кнопке/вкладке", "suggestion": "Автокөлікті тюнингтеу", "confidence": 0.95, "reviewed_by_human": true}];
+
+    function initDashboard() {
+      // KPI numbers
+      document.getElementById("kpi-total").innerText = FINDINGS_DATA.length;
+      document.getElementById("kpi-high").innerText = FINDINGS_DATA.filter(f => f.severity === "high").length;
+      document.getElementById("kpi-med").innerText = FINDINGS_DATA.filter(f => f.severity === "medium").length;
+      document.getElementById("kpi-suggestions").innerText = FINDINGS_DATA.filter(f => f.suggestion && f.suggestion.trim() !== "").length;
+
+      renderTable();
+
+      document.getElementById("searchInput").addEventListener("input", renderTable);
+      document.getElementById("typeFilter").addEventListener("change", renderTable);
+      document.getElementById("severityFilter").addEventListener("change", renderTable);
+    }
+
+    function renderTable() {
+      const query = document.getElementById("searchInput").value.toLowerCase().trim();
+      const typeFilter = document.getElementById("typeFilter").value;
+      const sevFilter = document.getElementById("severityFilter").value;
+
+      const tbody = document.getElementById("findingsBody");
+      tbody.innerHTML = "";
+
+      const filtered = FINDINGS_DATA.filter(item => {
+        if (typeFilter !== "ALL" && item.issue_type !== typeFilter) return false;
+        if (sevFilter !== "ALL" && item.severity !== sevFilter) return false;
+        if (query) {
+          const matchKey = item.key.toLowerCase().includes(query);
+          const matchSrc = item.source.toLowerCase().includes(query);
+          const matchTgt = item.target.toLowerCase().includes(query);
+          const matchEv = item.evidence.toLowerCase().includes(query);
+          const matchSug = (item.suggestion || "").toLowerCase().includes(query);
+          if (!matchKey && !matchSrc && !matchTgt && !matchEv && !matchSug) return false;
+        }
+        return true;
+      });
+
+      if (filtered.length === 0) {
+        document.getElementById("emptyState").style.display = "block";
+      } else {
+        document.getElementById("emptyState").style.display = "none";
+      }
+
+      filtered.forEach(item => {
+        const tr = document.createElement("tr");
+
+        const sevClass = "sev-" + item.severity.toLowerCase();
+
+        tr.innerHTML = `
+          <td>
+            <div class="key-badge">${escapeHtml(item.key)}</div>
+            <div style="margin-top: 6px;">
+              <span class="issue-badge ${sevClass}">${item.severity.toUpperCase()}</span>
+              <span style="font-size: 11px; color: var(--text-muted); margin-left: 4px;">conf: ${(item.confidence * 100).toFixed(0)}%</span>
+            </div>
+          </td>
+          <td>
+            <div class="type-pill">${escapeHtml(item.issue_type)}</div>
+          </td>
+          <td>
+            <div class="text-box">
+              <span class="text-lbl">RU:</span>
+              <span class="src-text">${escapeHtml(item.source)}</span>
+            </div>
+            <div class="text-box">
+              <span class="text-lbl">KK:</span>
+              <span class="tgt-text">${escapeHtml(item.target || "(пусто)")}</span>
+            </div>
+          </td>
+          <td>
+            ${item.suggestion ? `
+              <div class="text-box">
+                <span class="text-lbl" style="color: #34d399;">FIX:</span>
+                <span class="sug-text">${escapeHtml(item.suggestion)}</span>
+              </div>
+            ` : '<div style="color: var(--text-muted); font-size: 12px;">Требуется ручной ввод</div>'}
+            <div class="evidence-box">${escapeHtml(item.evidence)}</div>
+          </td>
+          <td>
+            ${item.reviewed_by_human ? `
+              <span class="human-badge">✓ Носитель</span>
+            ` : '<span style="color: var(--text-muted); font-size: 11px;">Авто</span>'}
+          </td>
+        `;
+
+        tbody.appendChild(tr);
+      });
+    }
+
+    function escapeHtml(str) {
+      if (!str) return "";
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#039;");
+    }
+
+    document.addEventListener("DOMContentLoaded", initDashboard);
+  </script>
+</body>
+</html>

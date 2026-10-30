@@ -1,0 +1,69 @@
+name: Qazaq Loc QA Check
+
+on:
+  pull_request:
+    paths:
+      - '**.arb'
+      - 'glossary.csv'
+      - 'data/**'
+  push:
+    branches:
+      - main
+
+jobs:
+  localization_audit:
+    name: Flutter ARB Localization Audit
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install Dependencies
+        run: |
+          pip install --upgrade pip
+          pip install .
+
+      - name: Run Localization QA Check
+        run: |
+          locqa check \
+            --source intl_ru.arb \
+            --target intl_kk.arb \
+            --glossary glossary.csv \
+            --out report.json \
+            --html report.html
+
+      - name: Run Uzbek QA Audit (Bonus)
+        if: always()
+        run: |
+          if [ -f intl_uz.arb ]; then
+            locqa uzbek --source intl_ru.arb --target intl_uz.arb --out report_uz.json || true
+          fi
+
+      - name: Upload QA Reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: localization-qa-reports
+          path: |
+            report.json
+            report.html
+            report_uz.json
+
+      - name: Validate Critical Error Threshold
+        run: |
+          python -c "
+          import json, sys
+          data = json.load(open('report.json', encoding='utf-8'))
+          critical = [f for f in data if f.get('severity') == 'high' and f.get('issue_type') in ['placeholder_mismatch', 'plural_mismatch']]
+          if critical:
+              print(f'::error::Found {len(critical)} critical syntax breaking errors (placeholders/ICU plurals)!')
+              for c in critical[:5]:
+                  print(f'  - {c[\"key\"]}: {c[\"evidence\"]}')
+              sys.exit(1)
+          print('No critical build-breaking syntax errors found.')
+          "

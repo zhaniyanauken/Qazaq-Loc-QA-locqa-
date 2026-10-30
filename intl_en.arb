@@ -1,0 +1,559 @@
+{
+  "@@locale": "en",
+  "app_name": "Grand Mobile",
+  "@app_name": {
+    "description": "Название игры (бренд)"
+  },
+  "audio_settings_btn": "Settings",
+  "@audio_settings_btn": {
+    "description": "Несогласованный перевод термина Настройки"
+  },
+  "bank_atm_title": "ATM",
+  "@bank_atm_title": {
+    "description": "Экран банкомата"
+  },
+  "bank_balance_lbl": "Card balance: ${amount}",
+  "@bank_balance_lbl": {
+    "description": "Остаток на счете"
+  },
+  "bank_deposit_btn": "Deposit money",
+  "@bank_deposit_btn": {
+    "description": "Кнопка пополнения"
+  },
+  "bank_transfer_btn": "Transfer",
+  "@bank_transfer_btn": {
+    "description": "Кнопка перевода игроку"
+  },
+  "bank_withdraw_btn": "Withdraw money",
+  "@bank_withdraw_btn": {
+    "description": "Кнопка снятия наличных"
+  },
+  "bike_rent_action": "Rent",
+  "@bike_rent_action": {
+    "description": "Несогласованный перевод Арендовать"
+  },
+  "boat_rent_action": "Rent",
+  "@boat_rent_action": {
+    "description": "Несогласованный перевод Арендовать"
+  },
+  "btn_buy_car": "Buy",
+  "@btn_buy_car": {
+    "description": "Кнопка покупки авто"
+  },
+  "btn_equip_weapon": "Equip",
+  "@btn_equip_weapon": {
+    "description": "Кнопка экипировки"
+  },
+  "btn_exit_vehicle": "Exit",
+  "@btn_exit_vehicle": {
+    "description": "Кнопка выхода из авто"
+  },
+  "btn_refuel_car": "Refuel",
+  "@btn_refuel_car": {
+    "description": "Кнопка заправки"
+  },
+  "btn_repair_car": "Repair",
+  "@btn_repair_car": {
+    "description": "Кнопка ремонта"
+  },
+  "btn_spawn_enter": "Enter",
+  "@btn_spawn_enter": {
+    "description": "Кнопка входа"
+  },
+  "chat_settings_btn": "Settings",
+  "@chat_settings_btn": {
+    "description": "Несогласованный перевод термина Настройки"
+  },
+  "common_back_btn": "Back",
+  "@common_back_btn": {
+    "description": "Кнопка назад"
+  },
+  "common_cancel_btn": "Cancel",
+  "@common_cancel_btn": {
+    "description": "Кнопка отмены"
+  },
+  "common_close_btn": "Close",
+  "@common_close_btn": {
+    "description": "Кнопка закрыть"
+  },
+  "common_confirm_btn": "Confirm",
+  "@common_confirm_btn": {
+    "description": "Кнопка подтверждения"
+  },
+  "common_fps_counter": "{count} FPS",
+  "@common_fps_counter": {
+    "description": "Счетчик кадров"
+  },
+  "common_level_badge": "LVL {lvl}",
+  "@common_level_badge": {
+    "description": "Бейдж уровня игрока"
+  },
+  "common_money_format": "${amount}",
+  "@common_money_format": {
+    "description": "Формат денег"
+  },
+  "common_no": "No",
+  "@common_no": {
+    "description": "Кнопка Нет"
+  },
+  "common_ok": "OK",
+  "@common_ok": {
+    "description": "Кнопка подтверждения"
+  },
+  "common_online_status": "Online: {count}/1000",
+  "@common_online_status": {
+    "description": "Статус онлайна на сервере"
+  },
+  "common_save_btn": "Save",
+  "@common_save_btn": {
+    "description": "Кнопка сохранить"
+  },
+  "common_yes": "Yes",
+  "@common_yes": {
+    "description": "Кнопка Да"
+  },
+  "dialog_cancel_action": "Cancel",
+  "@dialog_cancel_action": {
+    "description": "Несогласованный перевод Отмена"
+  },
+  "err_gloss_01_menu": "Join faction",
+  "@err_gloss_01_menu": {
+    "description": "Меню фракций (бөлім вместо фракция)"
+  },
+  "err_gloss_02_msg": "Create family",
+  "@err_gloss_02_msg": {
+    "description": "Клан вместо отбасы"
+  },
+  "err_gloss_03_shop": "Buy 1000 Grand Coins",
+  "@err_gloss_03_shop": {
+    "description": "Үлкен монеталар вместо Grand Coins"
+  },
+  "err_gloss_04_biz": "Buy profitable business",
+  "@err_gloss_04_biz": {
+    "description": "кәсіп вместо бизнес"
+  },
+  "err_gloss_05_warn": "You received a warn from administration",
+  "@err_gloss_05_warn": {
+    "description": "ескерту вместо варн"
+  },
+  "err_gloss_06_truck": "Rent trucker's truck",
+  "@err_gloss_06_truck": {
+    "description": "жүк көлігі вместо фура"
+  },
+  "err_gloss_07_donate": "Open donate shop",
+  "@err_gloss_07_donate": {
+    "description": "қайырымдылық вместо донат"
+  },
+  "err_gloss_08_pass": "Buy premium battlepass",
+  "@err_gloss_08_pass": {
+    "description": "шайқас рұқсатнамасы"
+  },
+  "err_gloss_09_mute": "You received a chat mute for 30 minutes",
+  "@err_gloss_09_mute": {
+    "description": "чат тыйымы вместо мут"
+  },
+  "err_gloss_10_gc": "GC balance on account",
+  "@err_gloss_10_gc": {
+    "description": "алтын теңгелер вместо ГК"
+  },
+  "err_mt_01_click": "One-click purchase",
+  "@err_mt_01_click": {
+    "description": "Калька 'в один клик'"
+  },
+  "err_mt_02_click": "1-click order",
+  "@err_mt_02_click": {
+    "description": "Калька 'в 1 клик'"
+  },
+  "err_mt_03_press": "Tap screen to continue",
+  "@err_mt_03_press": {
+    "description": "Калька 'нажмите на' + SVO"
+  },
+  "err_mt_04_during": "Discount active for an hour",
+  "@err_mt_04_during": {
+    "description": "Калька 'в течение' -> ағымында"
+  },
+  "err_mt_05_during": "Fine voided during the day",
+  "@err_mt_05_during": {
+    "description": "Калька 'в течение дня'"
+  },
+  "err_mt_06_mistake": "You were fined by mistake",
+  "@err_mt_06_mistake": {
+    "description": "Калька 'по ошибке'"
+  },
+  "err_mt_07_order": "Queue in order",
+  "@err_mt_07_order": {
+    "description": "Калька 'по порядку'"
+  },
+  "err_mt_08_svo": "Open game settings",
+  "@err_mt_08_svo": {
+    "description": "SVO порядок слов"
+  },
+  "err_mt_09_svo": "Choose your server",
+  "@err_mt_09_svo": {
+    "description": "SVO порядок слов"
+  },
+  "err_ortho_01_err": "Connection error occurred",
+  "@err_ortho_01_err": {
+    "description": "кате вместо қате"
+  },
+  "err_ortho_02_and": "Police and ambulance",
+  "@err_ortho_02_and": {
+    "description": "жане вместо және"
+  },
+  "err_ortho_03_for": "Parts for tuning",
+  "@err_ortho_03_for": {
+    "description": "ушин вместо үшін"
+  },
+  "err_ortho_04_help": "Ambulance on the way",
+  "@err_ortho_04_help": {
+    "description": "комек вместо көмек"
+  },
+  "err_ortho_05_room": "Faction rest room",
+  "@err_ortho_05_room": {
+    "description": "болме вместо бөлме"
+  },
+  "err_ortho_06_fine": "Pay unpaid fine",
+  "@err_ortho_06_fine": {
+    "description": "айыппул вместо айыппұл"
+  },
+  "err_ortho_07_money": "You don't have enough money",
+  "@err_ortho_07_money": {
+    "description": "акша вместо ақша"
+  },
+  "err_ortho_08_last": "Last server visit",
+  "@err_ortho_08_last": {
+    "description": "сонгы вместо соңғы"
+  },
+  "err_ortho_09_retry": "Try again in a minute",
+  "@err_ortho_09_retry": {
+    "description": "кайтадан вместо қайтадан"
+  },
+  "err_ph_01_msg": "Player {name} has {count} first aid kits left",
+  "@err_ph_01_msg": {
+    "description": "Уведомление об инвентаре"
+  },
+  "err_ph_02_msg": "Server will restart in {minutes} minutes",
+  "@err_ph_02_msg": {
+    "description": "Оповещение рестарта"
+  },
+  "err_ph_03_msg": "You transferred ${amount} to player {player}",
+  "@err_ph_03_msg": {
+    "description": "Перевод денег (пропущен {player})"
+  },
+  "err_ph_04_msg": "Fine in amount of ${cost} paid",
+  "@err_ph_04_msg": {
+    "description": "Оплата штрафа"
+  },
+  "err_ph_05_msg": "Character level increased to {lvl}!",
+  "@err_ph_05_msg": {
+    "description": "Повышение уровня (регистр {Level})"
+  },
+  "err_ph_06_msg": "Admin {admin} muted you for {time} minutes",
+  "@err_ph_06_msg": {
+    "description": "Мут (пропущен {time})"
+  },
+  "err_ph_07_msg": "You successfully sold the business for ${price}",
+  "@err_ph_07_msg": {
+    "description": "Лишний плейсхолдер {extra_id}"
+  },
+  "err_ph_08_msg": "Player {nick} invites you to family {family}",
+  "@err_ph_08_msg": {
+    "description": "Несбалансированная скобка"
+  },
+  "err_ph_09_msg": "{distance} meters left to finish trip",
+  "@err_ph_09_msg": {
+    "description": "Полностью потерян плейсхолдер"
+  },
+  "err_plur_01_cars": "{count, plural, one{{count} car} other{{count} cars}}",
+  "@err_plur_01_cars": {
+    "description": "Гараж авто (ICU потерян)"
+  },
+  "err_plur_02_days": "{count, plural, one{{count} day left} other{{count} days left}}",
+  "@err_plur_02_days": {
+    "description": "Срок аренды (нет формы other)"
+  },
+  "err_plur_03_items": "{count, plural, =0{Empty} one{{count} item} other{{count} items}}",
+  "@err_plur_03_items": {
+    "description": "Инвентарь предметов"
+  },
+  "err_plur_04_players": "{count, plural, other{{count} players}}",
+  "@err_plur_04_players": {
+    "description": "Переменная {cnt} вместо {count}"
+  },
+  "err_plur_05_warns": "{count, plural, other{{count} warns}}",
+  "@err_plur_05_warns": {
+    "description": "Сломанная скобка в ICU"
+  },
+  "err_plur_06_coins": "{count, plural, other{{count} Grand Coins}}",
+  "@err_plur_06_coins": {
+    "description": "Пропуск ICU синтаксиса"
+  },
+  "err_plur_07_hours": "{hours, plural, other{{hours} hours}}",
+  "@err_plur_07_hours": {
+    "description": "Нет формы other"
+  },
+  "err_plur_08_tickets": "{count, plural, other{{count} tickets}}",
+  "@err_plur_08_tickets": {
+    "description": "Отсутствует other"
+  },
+  "err_plur_09_tasks": "{count, plural, other{{count} quests}}",
+  "@err_plur_09_tasks": {
+    "description": "Неверное имя переменной tasks"
+  },
+  "err_same_01_btn": "Graphics settings",
+  "@err_same_01_btn": {
+    "description": "Кнопка настроек"
+  },
+  "err_same_02_title": "Player garage",
+  "@err_same_02_title": {
+    "description": "Заголовок гаража"
+  },
+  "err_same_03_action": "Buy business",
+  "@err_same_03_action": {
+    "description": "Кнопка покупки бизнеса"
+  },
+  "err_same_04_btn": "Exit game",
+  "@err_same_04_btn": {
+    "description": "Кнопка выхода"
+  },
+  "err_same_05_lbl": "Personal vehicle",
+  "@err_same_05_lbl": {
+    "description": "Надпись меню"
+  },
+  "err_same_06_msg": "Welcome to Grand Mobile server!",
+  "@err_same_06_msg": {
+    "description": "Приветствие"
+  },
+  "err_same_07_btn": "Change skin",
+  "@err_same_07_btn": {
+    "description": "Кнопка гардероба"
+  },
+  "err_same_08_lbl": "Rule breakers list",
+  "@err_same_08_lbl": {
+    "description": "Админ панель"
+  },
+  "err_same_09_tab": "Fines history",
+  "@err_same_09_tab": {
+    "description": "Вкладка ГИБДД"
+  },
+  "err_same_10_btn": "Pay taxes",
+  "@err_same_10_btn": {
+    "description": "Кнопка налоговой"
+  },
+  "err_suff_01_target": "Go to {player} to deliver package",
+  "@err_suff_01_target": {
+    "description": "Жесткий аффикс {player}-ға"
+  },
+  "err_suff_02_name": "Hand keys to {name}",
+  "@err_suff_02_name": {
+    "description": "Жесткий аффикс {name}-ге"
+  },
+  "err_suff_03_nick": "Player {nick}'s car",
+  "@err_suff_03_nick": {
+    "description": "Жесткий аффикс {nick}-ның"
+  },
+  "err_suff_04_target": "You received transfer from {sender}",
+  "@err_suff_04_target": {
+    "description": "Жесткий аффикс {sender}-дан"
+  },
+  "err_suff_05_player": "Police put {player} on wanted list",
+  "@err_suff_05_player": {
+    "description": "Жесткий аффикс {player}-ны"
+  },
+  "err_suff_06_friend": "Meet {friend}",
+  "@err_suff_06_friend": {
+    "description": "Жесткий аффикс {friend}-мен"
+  },
+  "err_suff_07_user": "Call {user}",
+  "@err_suff_07_user": {
+    "description": "Жесткий аффикс {user}-ға"
+  },
+  "err_suff_08_lvl": "Available to players above level {lvl}",
+  "@err_suff_08_lvl": {
+    "description": "Жесткий аффикс {lvl}-ден"
+  },
+  "err_suff_09_count": "Collect more than {count} crates",
+  "@err_suff_09_count": {
+    "description": "Жесткий аффикс {count}-дан"
+  },
+  "err_suff_10_target": "Follow {target}",
+  "@err_suff_10_target": {
+    "description": "Жесткий аффикс {target}-ді"
+  },
+  "err_untrans_01_btn": "Activate promo code",
+  "@err_untrans_01_btn": {
+    "description": "Кнопка промокода"
+  },
+  "err_untrans_02_desc": "Top up 500 Grand Coins and get a bonus case.",
+  "@err_untrans_02_desc": {
+    "description": "Описание акции"
+  },
+  "err_untrans_03_title": "Daily rewards",
+  "@err_untrans_03_title": {
+    "description": "Заголовок наград"
+  },
+  "err_untrans_04_tip": "Do not share your password with anyone.",
+  "@err_untrans_04_tip": {
+    "description": "Совет безопасности"
+  },
+  "err_untrans_05_btn": "Leave family",
+  "@err_untrans_05_btn": {
+    "description": "Кнопка выхода из семьи"
+  },
+  "err_untrans_06_msg": "You have successfully bought {car}!",
+  "@err_untrans_06_msg": {
+    "description": "Уведомление о покупке авто"
+  },
+  "err_untrans_07_lbl": "Gun license number",
+  "@err_untrans_07_lbl": {
+    "description": "Поле лицензии"
+  },
+  "err_untrans_08_alert": "Warning: low car battery!",
+  "@err_untrans_08_alert": {
+    "description": "Предупреждение о поломке"
+  },
+  "err_untrans_09_tab": "Black market",
+  "@err_untrans_09_tab": {
+    "description": "Вкладка рынка"
+  },
+  "err_wlang_01_uz": "Tap to open menu",
+  "@err_wlang_01_uz": {
+    "description": "Узбекский текст 'uchun bosing'"
+  },
+  "err_wlang_02_uz": "Driver's license required",
+  "@err_wlang_02_uz": {
+    "description": "Узбекский текст 'kerak'"
+  },
+  "err_wlang_03_uz": "Section is empty",
+  "@err_wlang_03_uz": {
+    "description": "Узбекский текст 'bo'lim'"
+  },
+  "err_wlang_04_uz": "Welcome to the game",
+  "@err_wlang_04_uz": {
+    "description": "Узбекский текст 'xush kelibsiz'"
+  },
+  "err_wlang_05_uz": "Save changes",
+  "@err_wlang_05_uz": {
+    "description": "Узбекский текст 'saqlash'"
+  },
+  "err_wlang_06_en": "Settings",
+  "@err_wlang_06_en": {
+    "description": "Английский текст в казахском переводе"
+  },
+  "err_wlang_07_en": "Confirm",
+  "@err_wlang_07_en": {
+    "description": "Английский текст в казахском переводе"
+  },
+  "err_wlang_08_en": "Cancel",
+  "@err_wlang_08_en": {
+    "description": "Английский текст в казахском переводе"
+  },
+  "faction_arrest_btn": "Arrest",
+  "@faction_arrest_btn": {
+    "description": "Действие наручники и арест"
+  },
+  "faction_fine_btn": "Issue fine",
+  "@faction_fine_btn": {
+    "description": "Кнопка оформления штрафа ПДД"
+  },
+  "faction_police_badge": "Police Department",
+  "@faction_police_badge": {
+    "description": "Название фракции полиции"
+  },
+  "faction_storage_btn": "Faction storage",
+  "@faction_storage_btn": {
+    "description": "Кнопка склада оружия"
+  },
+  "garage_rent_button": "Rent",
+  "@garage_rent_button": {
+    "description": "Кнопка аренды гаража"
+  },
+  "hud_fuel_level": "Fuel: {fuel} l",
+  "@hud_fuel_level": {
+    "description": "Остаток бензина в баке"
+  },
+  "hud_inventory_btn": "Inventory",
+  "@hud_inventory_btn": {
+    "description": "Кнопка открытия рюкзака"
+  },
+  "hud_map_btn": "Map",
+  "@hud_map_btn": {
+    "description": "Кнопка открытия карты GPS"
+  },
+  "hud_radio_btn": "Walkie-talkie",
+  "@hud_radio_btn": {
+    "description": "Кнопка рации"
+  },
+  "hud_report_btn": "Report",
+  "@hud_report_btn": {
+    "description": "Кнопка обращения к администрации"
+  },
+  "hud_speedometer_unit": "{speed} km/h",
+  "@hud_speedometer_unit": {
+    "description": "Спидометр авто"
+  },
+  "job_taxi_accept_btn": "Accept order",
+  "@job_taxi_accept_btn": {
+    "description": "Кнопка принятия заказа такси"
+  },
+  "job_taxi_complete_btn": "Finish order",
+  "@job_taxi_complete_btn": {
+    "description": "Кнопка завершения поездки"
+  },
+  "job_taxi_fare": "Trip cost: ${cost}",
+  "@job_taxi_fare": {
+    "description": "Стоимость заказа такси"
+  },
+  "job_taxi_title": "Taxi Depot",
+  "@job_taxi_title": {
+    "description": "Экран работы таксиста"
+  },
+  "order_confirm_action": "Confirm",
+  "@order_confirm_action": {
+    "description": "Несогласованный перевод Подтвердить"
+  },
+  "quest_confirm_action": "Confirm",
+  "@quest_confirm_action": {
+    "description": "Несогласованный перевод Подтвердить"
+  },
+  "settings_controls_tab": "Controls",
+  "@settings_controls_tab": {
+    "description": "Вкладка управления"
+  },
+  "settings_graphics_tab": "Graphics",
+  "@settings_graphics_tab": {
+    "description": "Вкладка графики"
+  },
+  "settings_music_vol": "Music volume",
+  "@settings_music_vol": {
+    "description": "Ползунок громкости музыки"
+  },
+  "settings_screen_header": "Settings",
+  "@settings_screen_header": {
+    "description": "Несогласованный перевод термина Настройки"
+  },
+  "settings_sfx_vol": "Sound effects",
+  "@settings_sfx_vol": {
+    "description": "Ползунок эффектов"
+  },
+  "settings_sound_tab": "Sound",
+  "@settings_sound_tab": {
+    "description": "Вкладка звука"
+  },
+  "settings_title": "Settings",
+  "@settings_title": {
+    "description": "Заголовок меню настроек"
+  },
+  "tab_faq_help": "Help",
+  "@tab_faq_help": {
+    "description": "Вкладка помощи"
+  },
+  "tab_tuning_menu": "Tuning",
+  "@tab_tuning_menu": {
+    "description": "Вкладка тюнинга"
+  },
+  "trade_cancel_action": "Cancel",
+  "@trade_cancel_action": {
+    "description": "Несогласованный перевод Отмена"
+  }
+}

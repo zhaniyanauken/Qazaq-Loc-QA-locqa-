@@ -1,0 +1,2 @@
+# Qazaq Loc QA core uses standard library for zero external dependency overhead
+pytest>=7.0.0

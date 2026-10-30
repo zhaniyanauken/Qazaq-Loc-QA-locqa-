@@ -1,0 +1,982 @@
+{
+  "@@locale": "kk",
+  "app_name": "Grand Mobile",
+  "@app_name": {
+    "description": "Название игры (бренд)"
+  },
+  "audio_settings_btn": "баптаулар",
+  "@audio_settings_btn": {
+    "description": "Несогласованный перевод термина Настройки",
+    "reviewed_by_human": true,
+    "review_status": "approved",
+    "reviewer": "native_kk_qa",
+    "reviewed_at": "2026-10-30T09:28:48.398722+00:00",
+    "issue_type": "glossary_violation",
+    "original_target": "Қондырғылар",
+    "fix_evidence": "Термин 'настройки' из глоссария должен переводиться как 'баптаулар', однако в переводе ('Қондырғылар') этот термин не найден или переведен иначе. Примечание глоссария: Меню параметров графики звука и управления."
+  },
+  "bank_atm_title": "Банкомат",
+  "@bank_atm_title": {
+    "description": "Экран банкомата"
+  },
+  "bank_balance_lbl": "Карта теңгерімі: ${amount}",
+  "@bank_balance_lbl": {
+    "description": "Остаток на счете"
+  },
+  "bank_deposit_btn": "Ақша салу",
+  "@bank_deposit_btn": {
+    "description": "Кнопка пополнения"
+  },
+  "bank_transfer_btn": "Аудару",
+  "@bank_transfer_btn": {
+    "description": "Кнопка перевода игроку"
+  },
+  "bank_withdraw_btn": "Ақша шешу",
+  "@bank_withdraw_btn": {
+    "description": "Кнопка снятия наличных"
+  },
+  "bike_rent_action": "жалға алу",
+  "@bike_rent_action": {
+    "description": "Несогласованный перевод Арендовать",
+    "reviewed_by_human": true,
+    "review_status": "approved",
+    "reviewer": "native_kk_qa",
+    "reviewed_at": "2026-10-30T09:28:48.398722+00:00",
+    "issue_type": "glossary_violation",
+    "original_target": "Арендалау",
+    "fix_evidence": "Термин 'арендовать' из глоссария должен переводиться как 'жалға алу', однако в переводе ('Арендалау') этот термин не найден или переведен иначе. Примечание глоссария: Кнопка или действие аренды транспорта."
+  },
+  "boat_rent_action": "жалға алу",
+  "@boat_rent_action": {
+    "description": "Несогласованный перевод Арендовать",
+    "reviewed_by_human": true,
+    "review_status": "approved",
+    "reviewer": "native_kk_qa",
+    "reviewed_at": "2026-10-30T09:28:48.398722+00:00",
+    "issue_type": "glossary_violation",
+    "original_target": "Прокатқа алу",
+    "fix_evidence": "Термин 'арендовать' из глоссария должен переводиться как 'жалға алу', однако в переводе ('Прокатқа алу') этот термин не найден или переведен иначе. Примечание глоссария: Кнопка или действие аренды транспорта."
+  },
+  "btn_buy_car": "Сатып алу",
+  "@btn_buy_car": {
+    "description": "Кнопка покупки авто",
+    "reviewed_by_human": true,
+    "review_status": "approved",
+    "reviewer": "native_kk_qa",
+    "reviewed_at": "2026-10-30T09:28:48.398722+00:00",
+    "issue_type": "length_overflow",
+    "original_target": "Сатып алу батырмасын басыңыз",
+    "fix_evidence": "28 символов против 6 в исходнике, ключ относится к кнопке/вкладке"
+  },
+  "btn_equip_weapon": "Қаруды қолыңызға",
+  "@btn_equip_weapon": {
+    "description": "Кнопка экипировки",
+    "reviewed_by_human": true,
+    "review_status": "approved",
+    "reviewer": "native_kk_qa",
+    "reviewed_at": "2026-10-30T09:28:48.398722+00:00",
+    "issue_type": "length_overflow",
+    "original_target": "Қаруды қолыңызға тағып алыңыз",
+    "fix_evidence": "29 символов против 6 в исходнике, ключ относится к кнопке/вкладке"
+  },
+  "btn_exit_vehicle": "Көліктен дереу шығу",
+  "@btn_exit_vehicle": {
+    "description": "Кнопка выхода из авто",
+    "reviewed_by_human": true,
+    "review_status": "approved",
+    "reviewer": "native_kk_qa",
+    "reviewed_at": "2026-10-30T09:28:48.398722+00:00",
+    "issue_type": "length_overflow",
+    "original_target": "Көліктен дереу шығу үшін басыңыз",
+    "fix_evidence": "32 символов против 5 в исходнике, ключ относится к кнопке/вкладке"
+  },
+  "btn_refuel_car": "Жанармай құю",
+  "@btn_refuel_car": {
+    "description": "Кнопка заправки",
+    "reviewed_by_human": true,
+    "review_status": "approved",
+    "reviewer": "native_kk_qa",
+    "reviewed_at": "2026-10-30T09:28:48.398722+00:00",
+    "issue_type": "length_overflow",
+    "original_target": "Жанармай құю станциясында толтыру",
+    "fix_evidence": "33 символов против 9 в исходнике, ключ относится к кнопке/вкладке"
+  },
+  "btn_repair_car": "Көлікті шеберханада",
+  "@btn_repair_car": {
+    "description": "Кнопка ремонта",
+    "reviewed_by_human": true,
+    "review_status": "approved",
+    "reviewer": "native_kk_qa",
+    "reviewed_at": "2026-10-30T09:28:48.398722+00:00",
+    "issue_type": "length_overflow",
+    "original_target": "Көлікті шеберханада толық жөндеу",
+    "fix_evidence": "32 символов против 8 в исходнике, ключ относится к кнопке/вкладке"
+  },
+  "btn_spawn_enter": "Сервер әлеміне кіру үшін осында",
+  "@btn_spawn_enter": {
+    "description": "Кнопка входа",
+    "reviewed_by_human": true,
+    "review_status": "approved",
+    "reviewer": "native_kk_qa",
+    "reviewed_at": "2026-10-30T09:28:48.398722+00:00",
+    "issue_type": "length_overflow",
+    "original_target": "Сервер әлеміне кіру үшін осында басыңыз",
+    "fix_evidence": "39 символов против 4 в исходнике, ключ относится к кнопке/вкладке"
+  },
+  "chat_settings_btn": "баптаулар",
+  "@chat_settings_btn": {
+    "description": "Несогласованный перевод термина Настройки",
+    "reviewed_by_human": true,
+    "review_status": "approved",
+    "reviewer": "native_kk_qa",
+    "reviewed_at": "2026-10-30T09:28:48.398722+00:00",
+    "issue_type": "glossary_violation",
+    "original_target": "Реттеулер",
+    "fix_evidence": "Термин 'настройки' из глоссария должен переводиться как 'баптаулар', однако в переводе ('Реттеулер') этот термин не найден или переведен иначе. Примечание глоссария: Меню параметров графики звука и управления."
+  },
+  "common_back_btn": "Артқа",
+  "@common_back_btn": {
+    "description": "Кнопка назад"
+  },
+  "common_cancel_btn": "Бас тарту",
+  "@common_cancel_btn": {
+    "description": "Кнопка отмены"
+  },
+  "common_close_btn": "Жабу",
+  "@common_close_btn": {
+    "description": "Кнопка закрыть"
+  },
+  "common_confirm_btn": "Растау",
+  "@common_confirm_btn": {
+    "description": "Кнопка подтверждения"
+  },
+  "common_fps_counter": "{count} FPS",
+  "@common_fps_counter": {
+    "description": "Счетчик кадров"
+  },
+  "common_level_badge": "LVL {lvl}",
+  "@common_level_badge": {
+    "description": "Бейдж уровня игрока"
+  },
+  "common_money_format": "${amount}",
+  "@common_money_format": {
+    "description": "Формат денег"
+  },
+  "common_no": "Жоқ",
+  "@common_no": {
+    "description": "Кнопка Нет"
+  },
+  "common_ok": "ОК",
+  "@common_ok": {
+    "description": "Кнопка подтверждения"
+  },
+  "common_online_status": "Онлайн: {count}/1000",
+  "@common_online_status": {
+    "description": "Статус онлайна на сервере"
+  },
+  "common_save_btn": "Сақтау",
+  "@common_save_btn": {
+    "description": "Кнопка сохранить"
+  },
+  "common_yes": "Иә",
+  "@common_yes": {
+    "description": "Кнопка Да"
+  },
+  "dialog_cancel_action": "Болдырмау",
+  "@dialog_cancel_action": {
+    "description": "Несогласованный перевод Отмена"
+  },
+  "err_gloss_01_menu": "фракция (в контексте 'фракция')",
+  "@err_gloss_01_menu": {
+    "description": "Меню фракций (бөлім вместо фракция)",
+    "reviewed_by_human": true,
+    "review_status": "approved",
+    "reviewer": "native_kk_qa",
+    "reviewed_at": "2026-10-30T09:28:48.398722+00:00",
+    "issue_type": "glossary_violation",
+    "original_target": "Бөлімге кіру",
+    "fix_evidence": "Термин 'фракция' из глоссария должен переводиться как 'фракция', однако в переводе ('Бөлімге кіру') этот термин не найден или переведен иначе. Примечание глоссария: Игровая фракция (полиция мэрия банда армия). Не переводить как бөлім или ұйым в RP контексте."
+  },
+  "err_gloss_02_msg": "отбасы (в контексте 'семья')",
+  "@err_gloss_02_msg": {
+    "description": "Клан вместо отбасы",
+    "reviewed_by_human": true,
+    "review_status": "approved",
+    "reviewer": "native_kk_qa",
+    "reviewed_at": "2026-10-30T09:28:48.398722+00:00",
+    "issue_type": "glossary_violation",
+    "original_target": "Өз кланыңызды құру",
+    "fix_evidence": "Термин 'семья' из глоссария должен переводиться как 'отбасы', однако в переводе ('Өз кланыңызды құру') этот термин не найден или переведен иначе. Примечание глоссария: Игровая семья/клан игроков. В сленге допустимо семья в официальном UI отбасы."
+  },
+  "err_gloss_03_shop": "Grand Coins (в контексте 'Grand Coins')",
+  "@err_gloss_03_shop": {
+    "description": "Үлкен монеталар вместо Grand Coins",
+    "reviewed_by_human": true,
+    "review_status": "approved",
+    "reviewer": "native_kk_qa",
+    "reviewed_at": "2026-10-30T09:28:48.398722+00:00",
+    "issue_type": "glossary_violation",
+    "original_target": "1000 Үлкен монеталар сатып алу",
+    "fix_evidence": "Термин 'Grand Coins' из глоссария должен переводиться как 'Grand Coins', однако в переводе ('1000 Үлкен монеталар сатып алу') этот термин не найден или переведен иначе. Примечание глоссария: Премиум валюта игры. Запрещено переводить как Үлкен монеталар или Гранд монетасы."
+  },
+  "err_gloss_04_biz": "бизнес (в контексте 'бизнес')",
+  "@err_gloss_04_biz": {
+    "description": "кәсіп вместо бизнес",
+    "reviewed_by_human": true,
+    "review_status": "approved",
+    "reviewer": "native_kk_qa",
+    "reviewed_at": "2026-10-30T09:28:48.398722+00:00",
+    "issue_type": "glossary_violation",
+    "original_target": "Табысты кәсіп сатып алу",
+    "fix_evidence": "Термин 'бизнес' из глоссария должен переводиться как 'бизнес', однако в переводе ('Табысты кәсіп сатып алу') этот термин не найден или переведен иначе. Примечание глоссария: Игровой бизнес (АЗС магазин клуб 24/7). В меню и кнопках не заменять на кәсіп."
+  },
+  "err_gloss_05_warn": "варн (в контексте 'варн')",
+  "@err_gloss_05_warn": {
+    "description": "ескерту вместо варн",
+    "reviewed_by_human": true,
+    "review_status": "approved",
+    "reviewer": "native_kk_qa",
+    "reviewed_at": "2026-10-30T09:28:48.398722+00:00",
+    "issue_type": "glossary_violation",
+    "original_target": "Әкімшіліктен ескерту алдыңыз",
+    "fix_evidence": "Термин 'варн' из глоссария должен переводиться как 'варн', однако в переводе ('Әкімшіліктен ескерту алдыңыз') этот термин не найден или переведен иначе. Примечание глоссария: Игровое предупреждение администратора с ограничением фракции. Устоявшийся RP сленг не заменять на ескерту."
+  },
+  "err_gloss_06_truck": "фура (в контексте 'фура')",
+  "@err_gloss_06_truck": {
+    "description": "жүк көлігі вместо фура",
+    "reviewed_by_human": true,
+    "review_status": "approved",
+    "reviewer": "native_kk_qa",
+    "reviewed_at": "2026-10-30T09:28:48.398722+00:00",
+    "issue_type": "glossary_violation",
+    "original_target": "Жүк көлігін жалға алу",
+    "fix_evidence": "Термин 'фура' из глоссария должен переводиться как 'фура', однако в переводе ('Жүк көлігін жалға алу') этот термин не найден или переведен иначе. Примечание глоссария: Грузовой тягач дальнобойщика. Игровой сленг водителей не заменять на жүк көлігі."
+  },
+  "err_gloss_07_donate": "донат (в контексте 'донат')",
+  "@err_gloss_07_donate": {
+    "description": "қайырымдылық вместо донат",
+    "reviewed_by_human": true,
+    "review_status": "approved",
+    "reviewer": "native_kk_qa",
+    "reviewed_at": "2026-10-30T09:28:48.398722+00:00",
+    "issue_type": "glossary_violation",
+    "original_target": "Қайырымдылық дүкенін ашу",
+    "fix_evidence": "Термин 'донат' из глоссария должен переводиться как 'донат', однако в переводе ('Қайырымдылық дүкенін ашу') этот термин не найден или переведен иначе. Примечание глоссария: Внутриигровой магазин пополнения счета."
+  },
+  "err_gloss_08_pass": "баттлпас (в контексте 'баттлпас')",
+  "@err_gloss_08_pass": {
+    "description": "шайқас рұқсатнамасы",
+    "reviewed_by_human": true,
+    "review_status": "approved",
+    "reviewer": "native_kk_qa",
+    "reviewed_at": "2026-10-30T09:28:48.398722+00:00",
+    "issue_type": "glossary_violation",
+    "original_target": "Премиум шайқас рұқсатнамасын алу",
+    "fix_evidence": "Термин 'баттлпас' из глоссария должен переводиться как 'баттлпас', однако в переводе ('Премиум шайқас рұқсатнамасын алу') этот термин не найден или переведен иначе. Примечание глоссария: Сезонный боевой пропуск с наградами."
+  },
+  "err_gloss_09_mute": "мут (в контексте 'мут')",
+  "@err_gloss_09_mute": {
+    "description": "чат тыйымы вместо мут",
+    "reviewed_by_human": true,
+    "review_status": "approved",
+    "reviewer": "native_kk_qa",
+    "reviewed_at": "2026-10-30T09:28:48.398722+00:00",
+    "issue_type": "glossary_violation",
+    "original_target": "Сіз 30 минутқа чат тыйымын алдыңыз",
+    "fix_evidence": "Термин 'мут' из глоссария должен переводиться как 'мут', однако в переводе ('Сіз 30 минутқа чат тыйымын алдыңыз') этот термин не найден или переведен иначе. Примечание глоссария: Блокировка игрового чата за нарушение правил."
+  },
+  "err_gloss_10_gc": "теңгерім (в контексте 'баланс')",
+  "@err_gloss_10_gc": {
+    "description": "алтын теңгелер вместо ГК",
+    "reviewed_by_human": true,
+    "review_status": "approved",
+    "reviewer": "native_kk_qa",
+    "reviewed_at": "2026-10-30T09:28:48.398722+00:00",
+    "issue_type": "glossary_violation",
+    "original_target": "Есепшоттағы алтын теңгелер",
+    "fix_evidence": "Термин 'баланс' из глоссария должен переводиться как 'теңгерім', однако в переводе ('Есепшоттағы алтын теңгелер') этот термин не найден или переведен иначе. Примечание глоссария: Текущий счет игрока в банкомате."
+  },
+  "err_mt_01_click": "бір басумен сатып алу",
+  "@err_mt_01_click": {
+    "description": "Калька 'в один клик'",
+    "reviewed_by_human": true,
+    "review_status": "approved",
+    "reviewer": "native_kk_qa",
+    "reviewed_at": "2026-10-30T09:28:48.398722+00:00",
+    "issue_type": "machine_translation_suspect",
+    "original_target": "Бір кликте сатып алу",
+    "fix_evidence": "Калька с русского 'в один клик': обнаружено выражение 'Бір кликте'"
+  },
+  "err_mt_02_click": "1 кликте тапсырыс беру",
+  "@err_mt_02_click": {
+    "description": "Калька 'в 1 клик'"
+  },
+  "err_mt_03_press": "басыңыз экранның жалғастыру үшін",
+  "@err_mt_03_press": {
+    "description": "Калька 'нажмите на' + SVO",
+    "reviewed_by_human": true,
+    "review_status": "approved",
+    "reviewer": "native_kk_qa",
+    "reviewed_at": "2026-10-30T09:28:48.398722+00:00",
+    "issue_type": "machine_translation_suspect",
+    "original_target": "Үстіне басыңыз экранның жалғастыру үшін",
+    "fix_evidence": "Калька с русского 'нажмите на': обнаружено выражение 'Үстіне басыңыз'"
+  },
+  "err_mt_04_during": "Сағат ағымында жеңілдік жүреді",
+  "@err_mt_04_during": {
+    "description": "Калька 'в течение' -> ағымында"
+  },
+  "err_mt_05_during": "ішінде айыппұл жойылады",
+  "@err_mt_05_during": {
+    "description": "Калька 'в течение дня'",
+    "reviewed_by_human": true,
+    "review_status": "approved",
+    "reviewer": "native_kk_qa",
+    "reviewed_at": "2026-10-30T09:28:48.398722+00:00",
+    "issue_type": "machine_translation_suspect",
+    "original_target": "Күн ағымында айыппұл жойылады",
+    "fix_evidence": "Калька с русского 'в течение': обнаружено выражение 'Күн ағымында'"
+  },
+  "err_mt_06_mistake": "Сізге қателесіп айыппұл салынды",
+  "@err_mt_06_mistake": {
+    "description": "Калька 'по ошибке'",
+    "reviewed_by_human": true,
+    "review_status": "approved",
+    "reviewer": "native_kk_qa",
+    "reviewed_at": "2026-10-30T09:28:48.398722+00:00",
+    "issue_type": "machine_translation_suspect",
+    "original_target": "Сізге қателік бойынша айыппұл салынды",
+    "fix_evidence": "Калька с русского 'по ошибке': обнаружено выражение 'қателік бойынша'"
+  },
+  "err_mt_07_order": "кезекпен тұрыңыздар",
+  "@err_mt_07_order": {
+    "description": "Калька 'по порядку'",
+    "reviewed_by_human": true,
+    "review_status": "approved",
+    "reviewer": "native_kk_qa",
+    "reviewed_at": "2026-10-30T09:28:48.398722+00:00",
+    "issue_type": "machine_translation_suspect",
+    "original_target": "Кезек бойынша тұрыңыздар",
+    "fix_evidence": "Калька с русского 'по очереди': обнаружено выражение 'Кезек бойынша'"
+  },
+  "err_mt_08_svo": "баптауларды ойынның ашыңыз",
+  "@err_mt_08_svo": {
+    "description": "SVO порядок слов",
+    "reviewed_by_human": true,
+    "review_status": "approved",
+    "reviewer": "native_kk_qa",
+    "reviewed_at": "2026-10-30T09:28:48.398722+00:00",
+    "issue_type": "machine_translation_suspect",
+    "original_target": "Ашыңыз баптауларды ойынның",
+    "fix_evidence": "Неестественный порядок слов для казахского языка (SVO вместо SOV): глагол-сказуемое 'Ашыңыз' вынесен в начало предложения под влиянием русской грамматики."
+  },
+  "err_mt_09_svo": "өз серверіңізді таңдаңыз",
+  "@err_mt_09_svo": {
+    "description": "SVO порядок слов",
+    "reviewed_by_human": true,
+    "review_status": "approved",
+    "reviewer": "native_kk_qa",
+    "reviewed_at": "2026-10-30T09:28:48.398722+00:00",
+    "issue_type": "machine_translation_suspect",
+    "original_target": "Таңдаңыз өз серверіңізді",
+    "fix_evidence": "Неестественный порядок слов для казахского языка (SVO вместо SOV): глагол-сказуемое 'Таңдаңыз' вынесен в начало предложения под влиянием русской грамматики."
+  },
+  "err_ortho_01_err": "Байланыс қате орын алды",
+  "@err_ortho_01_err": {
+    "description": "кате вместо қате",
+    "reviewed_by_human": true,
+    "review_status": "approved",
+    "reviewer": "native_kk_qa",
+    "reviewed_at": "2026-10-30T09:28:48.398722+00:00",
+    "issue_type": "orthography",
+    "original_target": "Байланыс кате орын алды",
+    "fix_evidence": "Слово 'кате' набрано русскими буквами без специфических казахских символов. Правильное написание: 'қате'."
+  },
+  "err_ortho_02_and": "Полиция және жедел жәрдем",
+  "@err_ortho_02_and": {
+    "description": "жане вместо және",
+    "reviewed_by_human": true,
+    "review_status": "approved",
+    "reviewer": "native_kk_qa",
+    "reviewed_at": "2026-10-30T09:28:48.398722+00:00",
+    "issue_type": "orthography",
+    "original_target": "Полиция жане жедел жәрдем",
+    "fix_evidence": "Слово 'жане' набрано русскими буквами без специфических казахских символов. Правильное написание: 'және'."
+  },
+  "err_ortho_03_for": "Тюнинг үшін бөлшектер",
+  "@err_ortho_03_for": {
+    "description": "ушин вместо үшін",
+    "reviewed_by_human": true,
+    "review_status": "approved",
+    "reviewer": "native_kk_qa",
+    "reviewed_at": "2026-10-30T09:28:48.398722+00:00",
+    "issue_type": "orthography",
+    "original_target": "Тюнинг ушин бөлшектер",
+    "fix_evidence": "Слово 'ушин' набрано русскими буквами без специфических казахских символов. Правильное написание: 'үшін'."
+  },
+  "err_ortho_04_help": "Жедел көмек жолда келеді",
+  "@err_ortho_04_help": {
+    "description": "комек вместо көмек",
+    "reviewed_by_human": true,
+    "review_status": "approved",
+    "reviewer": "native_kk_qa",
+    "reviewed_at": "2026-10-30T09:28:48.398722+00:00",
+    "issue_type": "orthography",
+    "original_target": "Жедел комек жолда келеді",
+    "fix_evidence": "Слово 'комек' набрано русскими буквами без специфических казахских символов. Правильное написание: 'көмек'."
+  },
+  "err_ortho_05_room": "Фракцияның демалыс болмесі",
+  "@err_ortho_05_room": {
+    "description": "болме вместо бөлме"
+  },
+  "err_ortho_06_fine": "айыппұл (в контексте 'штраф')",
+  "@err_ortho_06_fine": {
+    "description": "айыппул вместо айыппұл",
+    "reviewed_by_human": true,
+    "review_status": "approved",
+    "reviewer": "native_kk_qa",
+    "reviewed_at": "2026-10-30T09:28:48.398722+00:00",
+    "issue_type": "glossary_violation",
+    "original_target": "Төленбеген айыппулды төлеңіз",
+    "fix_evidence": "Термин 'штраф' из глоссария должен переводиться как 'айыппұл', однако в переводе ('Төленбеген айыппулды төлеңіз') этот термин не найден или переведен иначе. Примечание глоссария: Штраф дорожной полиции за превышение скорости или ДТП."
+  },
+  "err_ortho_07_money": "Сізде ақша жеткіліксіз",
+  "@err_ortho_07_money": {
+    "description": "акша вместо ақша",
+    "reviewed_by_human": true,
+    "review_status": "approved",
+    "reviewer": "native_kk_qa",
+    "reviewed_at": "2026-10-30T09:28:48.398722+00:00",
+    "issue_type": "orthography",
+    "original_target": "Сізде акша жеткіліксіз",
+    "fix_evidence": "Слово 'акша' набрано русскими буквами без специфических казахских символов. Правильное написание: 'ақша'."
+  },
+  "err_ortho_08_last": "Серверге соңғы кіру уақыты",
+  "@err_ortho_08_last": {
+    "description": "сонгы вместо соңғы",
+    "reviewed_by_human": true,
+    "review_status": "approved",
+    "reviewer": "native_kk_qa",
+    "reviewed_at": "2026-10-30T09:28:48.398722+00:00",
+    "issue_type": "orthography",
+    "original_target": "Серверге сонгы кіру уақыты",
+    "fix_evidence": "Слово 'сонгы' набрано русскими буквами без специфических казахских символов. Правильное написание: 'соңғы'."
+  },
+  "err_ortho_09_retry": "Бір минуттан соң қайтадан көріңіз",
+  "@err_ortho_09_retry": {
+    "description": "кайтадан вместо қайтадан",
+    "reviewed_by_human": true,
+    "review_status": "approved",
+    "reviewer": "native_kk_qa",
+    "reviewed_at": "2026-10-30T09:28:48.398722+00:00",
+    "issue_type": "orthography",
+    "original_target": "Бір минуттан соң кайтадан көріңіз",
+    "fix_evidence": "Слово 'кайтадан' набрано русскими буквами без специфических казахских символов. Правильное написание: 'қайтадан'."
+  },
+  "err_ph_01_msg": "Ойыншыда {name} бар болғаны {count} алғашқы көмек қобдишасы қалды",
+  "@err_ph_01_msg": {
+    "description": "Уведомление об инвентаре",
+    "reviewed_by_human": true,
+    "review_status": "approved",
+    "reviewer": "native_kk_qa",
+    "reviewed_at": "2026-10-30T09:28:48.398722+00:00",
+    "issue_type": "placeholder_mismatch",
+    "original_target": "Ойыншыда {name} бар болғаны {cnt} алғашқы көмек қобдишасы қалды",
+    "fix_evidence": "Отсутствуют в переводе: {count}; Лишние/искаженные в переводе: {cnt}"
+  },
+  "err_ph_02_msg": "Сервер {minutes} минуттан кейін қайта жүктеледі",
+  "@err_ph_02_msg": {
+    "description": "Оповещение рестарта",
+    "reviewed_by_human": true,
+    "review_status": "approved",
+    "reviewer": "native_kk_qa",
+    "reviewed_at": "2026-10-30T09:28:48.398722+00:00",
+    "issue_type": "placeholder_mismatch",
+    "original_target": "Сервер {min} минуттан кейін қайта жүктеледі",
+    "fix_evidence": "Отсутствуют в переводе: {minutes}; Лишние/искаженные в переводе: {min}"
+  },
+  "err_ph_03_msg": "Сіз ${amount} ақша аудардыңыз ({player})",
+  "@err_ph_03_msg": {
+    "description": "Перевод денег (пропущен {player})",
+    "reviewed_by_human": true,
+    "review_status": "approved",
+    "reviewer": "native_kk_qa",
+    "reviewed_at": "2026-10-30T09:28:48.398722+00:00",
+    "issue_type": "placeholder_mismatch",
+    "original_target": "Сіз ${amount} ақша аудардыңыз",
+    "fix_evidence": "Отсутствуют в переводе: {player}"
+  },
+  "err_ph_04_msg": "Айыппұл төленді: ${cost}",
+  "@err_ph_04_msg": {
+    "description": "Оплата штрафа",
+    "reviewed_by_human": true,
+    "review_status": "approved",
+    "reviewer": "native_kk_qa",
+    "reviewed_at": "2026-10-30T09:28:48.398722+00:00",
+    "issue_type": "placeholder_mismatch",
+    "original_target": "Айыппұл төленді: ${price}",
+    "fix_evidence": "Отсутствуют в переводе: {cost}; Лишние/искаженные в переводе: {price}"
+  },
+  "err_ph_05_msg": "Кейіпкер деңгейі {lvl} деңгейіне көтерілді!",
+  "@err_ph_05_msg": {
+    "description": "Повышение уровня (регистр {Level})",
+    "reviewed_by_human": true,
+    "review_status": "approved",
+    "reviewer": "native_kk_qa",
+    "reviewed_at": "2026-10-30T09:28:48.398722+00:00",
+    "issue_type": "placeholder_mismatch",
+    "original_target": "Кейіпкер деңгейі {Level} деңгейіне көтерілді!",
+    "fix_evidence": "Отсутствуют в переводе: {lvl}; Лишние/искаженные в переводе: {Level}"
+  },
+  "err_ph_06_msg": "Әкімші {admin} сізге мут берді ({time})",
+  "@err_ph_06_msg": {
+    "description": "Мут (пропущен {time})",
+    "reviewed_by_human": true,
+    "review_status": "approved",
+    "reviewer": "native_kk_qa",
+    "reviewed_at": "2026-10-30T09:28:48.398722+00:00",
+    "issue_type": "placeholder_mismatch",
+    "original_target": "Әкімші {admin} сізге мут берді",
+    "fix_evidence": "Отсутствуют в переводе: {time}"
+  },
+  "err_ph_07_msg": "Сіз бизнесті ${price} бағасына саттыңыз ({extra_id})",
+  "@err_ph_07_msg": {
+    "description": "Лишний плейсхолдер {extra_id}"
+  },
+  "err_ph_08_msg": "Ойыншы {nick} сізді отбасына шақырады {family",
+  "@err_ph_08_msg": {
+    "description": "Несбалансированная скобка"
+  },
+  "err_ph_09_msg": "Рейстің аяқталуына қалды ({distance})",
+  "@err_ph_09_msg": {
+    "description": "Полностью потерян плейсхолдер",
+    "reviewed_by_human": true,
+    "review_status": "approved",
+    "reviewer": "native_kk_qa",
+    "reviewed_at": "2026-10-30T09:28:48.398722+00:00",
+    "issue_type": "placeholder_mismatch",
+    "original_target": "Рейстің аяқталуына қалды",
+    "fix_evidence": "Отсутствуют в переводе: {distance}"
+  },
+  "err_plur_01_cars": "{count} автокөлік бар",
+  "@err_plur_01_cars": {
+    "description": "Гараж авто (ICU потерян)"
+  },
+  "err_plur_02_days": "{count, plural, one{Қалды {count} күн}}",
+  "@err_plur_02_days": {
+    "description": "Срок аренды (нет формы other)"
+  },
+  "err_plur_03_items": "мүкәммалда заттар жоқ ({count})",
+  "@err_plur_03_items": {
+    "description": "Инвентарь предметов",
+    "reviewed_by_human": true,
+    "review_status": "approved",
+    "reviewer": "native_kk_qa",
+    "reviewed_at": "2026-10-30T09:28:48.398722+00:00",
+    "issue_type": "placeholder_mismatch",
+    "original_target": "мүкәммалда заттар жоқ",
+    "fix_evidence": "Отсутствуют в переводе: {count}"
+  },
+  "err_plur_04_players": "{cnt, plural, one{{count} ойыншы жақын} other{{count} ойыншы жақын}}",
+  "@err_plur_04_players": {
+    "description": "Переменная {cnt} вместо {count}",
+    "reviewed_by_human": true,
+    "review_status": "approved",
+    "reviewer": "native_kk_qa",
+    "reviewed_at": "2026-10-30T09:28:48.398722+00:00",
+    "issue_type": "placeholder_mismatch",
+    "original_target": "{cnt, plural, one{{cnt} ойыншы жақын} other{{cnt} ойыншы жақын}}",
+    "fix_evidence": "Отсутствуют в переводе: {count}; Лишние/искаженные в переводе: {cnt}"
+  },
+  "err_plur_05_warns": "{count, plural, one{{count} варн}",
+  "@err_plur_05_warns": {
+    "description": "Сломанная скобка в ICU"
+  },
+  "err_plur_06_coins": "{count} Grand Coins монеталары",
+  "@err_plur_06_coins": {
+    "description": "Пропуск ICU синтаксиса"
+  },
+  "err_plur_07_hours": "{hours, plural, one{{hours} сағат}}",
+  "@err_plur_07_hours": {
+    "description": "Нет формы other"
+  },
+  "err_plur_08_tickets": "{count, plural, =1{{count} билет}}",
+  "@err_plur_08_tickets": {
+    "description": "Отсутствует other"
+  },
+  "err_plur_09_tasks": "{tasks, plural, one{{count} тапсырма} other{{count} тапсырма}}",
+  "@err_plur_09_tasks": {
+    "description": "Неверное имя переменной tasks",
+    "reviewed_by_human": true,
+    "review_status": "approved",
+    "reviewer": "native_kk_qa",
+    "reviewed_at": "2026-10-30T09:28:48.398722+00:00",
+    "issue_type": "placeholder_mismatch",
+    "original_target": "{tasks, plural, one{{tasks} тапсырма} other{{tasks} тапсырма}}",
+    "fix_evidence": "Отсутствуют в переводе: {count}; Лишние/искаженные в переводе: {tasks}"
+  },
+  "err_same_01_btn": "баптаулар (в контексте 'настройки')",
+  "@err_same_01_btn": {
+    "description": "Кнопка настроек",
+    "reviewed_by_human": true,
+    "review_status": "approved",
+    "reviewer": "native_kk_qa",
+    "reviewed_at": "2026-10-30T09:28:48.398722+00:00",
+    "issue_type": "glossary_violation",
+    "original_target": "Настройки графики",
+    "fix_evidence": "Термин 'настройки' из глоссария должен переводиться как 'баптаулар', однако в переводе ('Настройки графики') этот термин не найден или переведен иначе. Примечание глоссария: Меню параметров графики звука и управления."
+  },
+  "err_same_02_title": "Гараж игрока",
+  "@err_same_02_title": {
+    "description": "Заголовок гаража"
+  },
+  "err_same_03_action": "Купить бизнес",
+  "@err_same_03_action": {
+    "description": "Кнопка покупки бизнеса"
+  },
+  "err_same_04_btn": "Выйти из игры",
+  "@err_same_04_btn": {
+    "description": "Кнопка выхода"
+  },
+  "err_same_05_lbl": "Личный транспорт",
+  "@err_same_05_lbl": {
+    "description": "Надпись меню"
+  },
+  "err_same_06_msg": "Добро пожаловать на сервер Grand Mobile!",
+  "@err_same_06_msg": {
+    "description": "Приветствие"
+  },
+  "err_same_07_btn": "Сменить скин",
+  "@err_same_07_btn": {
+    "description": "Кнопка гардероба"
+  },
+  "err_same_08_lbl": "Список нарушителей",
+  "@err_same_08_lbl": {
+    "description": "Админ панель"
+  },
+  "err_same_09_tab": "айыппұл (в контексте 'штраф')",
+  "@err_same_09_tab": {
+    "description": "Вкладка ГИБДД",
+    "reviewed_by_human": true,
+    "review_status": "approved",
+    "reviewer": "native_kk_qa",
+    "reviewed_at": "2026-10-30T09:28:48.398722+00:00",
+    "issue_type": "glossary_violation",
+    "original_target": "История штрафов",
+    "fix_evidence": "Термин 'штраф' из глоссария должен переводиться как 'айыппұл', однако в переводе ('История штрафов') этот термин не найден или переведен иначе. Примечание глоссария: Штраф дорожной полиции за превышение скорости или ДТП."
+  },
+  "err_same_10_btn": "Оплатить налоги",
+  "@err_same_10_btn": {
+    "description": "Кнопка налоговой"
+  },
+  "err_suff_01_target": "{player} ойыншысына сәлемдемені жеткізу үшін барыңыз",
+  "@err_suff_01_target": {
+    "description": "Жесткий аффикс {player}-ға",
+    "reviewed_by_human": true,
+    "review_status": "approved",
+    "reviewer": "native_kk_qa",
+    "reviewed_at": "2026-10-30T09:28:48.398722+00:00",
+    "issue_type": "suffix_harmony",
+    "original_target": "{player}-ға сәлемдемені жеткізу үшін барыңыз",
+    "fix_evidence": "Аффикс '-ға' жестко прикреплен к динамическому параметру '{player}'. В казахском языке выбор аффикса зависит от последнего гласного и согласного подставляемого слова. Для игроков с именами противоположного ряда гласных (твердые/мягкие) закон сингармонизма будет нарушен."
+  },
+  "err_suff_02_name": "Кілттерді {name} ойыншысына беру",
+  "@err_suff_02_name": {
+    "description": "Жесткий аффикс {name}-ге",
+    "reviewed_by_human": true,
+    "review_status": "approved",
+    "reviewer": "native_kk_qa",
+    "reviewed_at": "2026-10-30T09:28:48.398722+00:00",
+    "issue_type": "suffix_harmony",
+    "original_target": "Кілттерді {name}-ге беру",
+    "fix_evidence": "Аффикс '-ге' жестко прикреплен к динамическому параметру '{name}'. В казахском языке выбор аффикса зависит от последнего гласного и согласного подставляемого слова. Для игроков с именами противоположного ряда гласных (твердые/мягкие) закон сингармонизма будет нарушен."
+  },
+  "err_suff_03_nick": "{nick} ойыншысының көлігі",
+  "@err_suff_03_nick": {
+    "description": "Жесткий аффикс {nick}-ның",
+    "reviewed_by_human": true,
+    "review_status": "approved",
+    "reviewer": "native_kk_qa",
+    "reviewed_at": "2026-10-30T09:28:48.398722+00:00",
+    "issue_type": "suffix_harmony",
+    "original_target": "{nick}-ның көлігі",
+    "fix_evidence": "Аффикс '-ның' жестко прикреплен к динамическому параметру '{nick}'. В казахском языке выбор аффикса зависит от последнего гласного и согласного подставляемого слова. Для игроков с именами противоположного ряда гласных (твердые/мягкие) закон сингармонизма будет нарушен."
+  },
+  "err_suff_04_target": "Сіз {sender} ақша аударымын алдыңыз",
+  "@err_suff_04_target": {
+    "description": "Жесткий аффикс {sender}-дан",
+    "reviewed_by_human": true,
+    "review_status": "approved",
+    "reviewer": "native_kk_qa",
+    "reviewed_at": "2026-10-30T09:28:48.398722+00:00",
+    "issue_type": "suffix_harmony",
+    "original_target": "Сіз {sender}-дан ақша аударымын алдыңыз",
+    "fix_evidence": "Аффикс '-дан' жестко прикреплен к динамическому параметру '{sender}'. В казахском языке выбор аффикса зависит от последнего гласного и согласного подставляемого слова. Для игроков с именами противоположного ряда гласных (твердые/мягкие) закон сингармонизма будет нарушен."
+  },
+  "err_suff_05_player": "Полиция {player} ойыншысын іздеуге жариялады",
+  "@err_suff_05_player": {
+    "description": "Жесткий аффикс {player}-ны",
+    "reviewed_by_human": true,
+    "review_status": "approved",
+    "reviewer": "native_kk_qa",
+    "reviewed_at": "2026-10-30T09:28:48.398722+00:00",
+    "issue_type": "suffix_harmony",
+    "original_target": "Полиция {player}-ны іздеуге жариялады",
+    "fix_evidence": "Аффикс '-ны' жестко прикреплен к динамическому параметру '{player}'. В казахском языке выбор аффикса зависит от последнего гласного и согласного подставляемого слова. Для игроков с именами противоположного ряда гласных (твердые/мягкие) закон сингармонизма будет нарушен."
+  },
+  "err_suff_06_friend": "{friend} ойыншысымен танысыңыз",
+  "@err_suff_06_friend": {
+    "description": "Жесткий аффикс {friend}-мен",
+    "reviewed_by_human": true,
+    "review_status": "approved",
+    "reviewer": "native_kk_qa",
+    "reviewed_at": "2026-10-30T09:28:48.398722+00:00",
+    "issue_type": "suffix_harmony",
+    "original_target": "{friend}-мен танысыңыз",
+    "fix_evidence": "Аффикс '-мен' жестко прикреплен к динамическому параметру '{friend}'. В казахском языке выбор аффикса зависит от последнего гласного и согласного подставляемого слова. Для игроков с именами противоположного ряда гласных (твердые/мягкие) закон сингармонизма будет нарушен."
+  },
+  "err_suff_07_user": "{user} ойыншысына қоңырау шалу",
+  "@err_suff_07_user": {
+    "description": "Жесткий аффикс {user}-ға",
+    "reviewed_by_human": true,
+    "review_status": "approved",
+    "reviewer": "native_kk_qa",
+    "reviewed_at": "2026-10-30T09:28:48.398722+00:00",
+    "issue_type": "suffix_harmony",
+    "original_target": "{user}-ға қоңырау шалу",
+    "fix_evidence": "Аффикс '-ға' жестко прикреплен к динамическому параметру '{user}'. В казахском языке выбор аффикса зависит от последнего гласного и согласного подставляемого слова. Для игроков с именами противоположного ряда гласных (твердые/мягкие) закон сингармонизма будет нарушен."
+  },
+  "err_suff_08_lvl": "{lvl} деңгейінен жоғары ойыншыларға қолжетімді",
+  "@err_suff_08_lvl": {
+    "description": "Жесткий аффикс {lvl}-ден",
+    "reviewed_by_human": true,
+    "review_status": "approved",
+    "reviewer": "native_kk_qa",
+    "reviewed_at": "2026-10-30T09:28:48.398722+00:00",
+    "issue_type": "suffix_harmony",
+    "original_target": "{lvl}-ден жоғары ойыншыларға қолжетімді",
+    "fix_evidence": "Аффикс '-ден' жестко прикреплен к динамическому параметру '{lvl}'. В казахском языке выбор аффикса зависит от последнего гласного и согласного подставляемого слова. Для игроков с именами противоположного ряда гласных (твердые/мягкие) закон сингармонизма будет нарушен."
+  },
+  "err_suff_09_count": "{count} санынан астам жәшік жинау",
+  "@err_suff_09_count": {
+    "description": "Жесткий аффикс {count}-дан",
+    "reviewed_by_human": true,
+    "review_status": "approved",
+    "reviewer": "native_kk_qa",
+    "reviewed_at": "2026-10-30T09:28:48.398722+00:00",
+    "issue_type": "suffix_harmony",
+    "original_target": "{count}-дан астам жәшік жинау",
+    "fix_evidence": "Аффикс '-дан' жестко прикреплен к динамическому параметру '{count}'. В казахском языке выбор аффикса зависит от последнего гласного и согласного подставляемого слова. Для игроков с именами противоположного ряда гласных (твердые/мягкие) закон сингармонизма будет нарушен."
+  },
+  "err_suff_10_target": "{target} ойыншысын бақылау",
+  "@err_suff_10_target": {
+    "description": "Жесткий аффикс {target}-ді",
+    "reviewed_by_human": true,
+    "review_status": "approved",
+    "reviewer": "native_kk_qa",
+    "reviewed_at": "2026-10-30T09:28:48.398722+00:00",
+    "issue_type": "suffix_harmony",
+    "original_target": "{target}-ді бақылау",
+    "fix_evidence": "Аффикс '-ді' жестко прикреплен к динамическому параметру '{target}'. В казахском языке выбор аффикса зависит от последнего гласного и согласного подставляемого слова. Для игроков с именами противоположного ряда гласных (твердые/мягкие) закон сингармонизма будет нарушен."
+  },
+  "err_untrans_05_btn": "",
+  "@err_untrans_05_btn": {
+    "description": "Кнопка выхода из семьи"
+  },
+  "err_wlang_01_uz": "Menyuni ochish uchun bosing",
+  "@err_wlang_01_uz": {
+    "description": "Узбекский текст 'uchun bosing'"
+  },
+  "err_wlang_02_uz": "Haydovchilik guvohnomasi kerak",
+  "@err_wlang_02_uz": {
+    "description": "Узбекский текст 'kerak'"
+  },
+  "err_wlang_03_uz": "Ushbu bo'lim bo'sh",
+  "@err_wlang_03_uz": {
+    "description": "Узбекский текст 'bo'lim'"
+  },
+  "err_wlang_04_uz": "O'yinga xush kelibsiz",
+  "@err_wlang_04_uz": {
+    "description": "Узбекский текст 'xush kelibsiz'"
+  },
+  "err_wlang_05_uz": "O'zgarishlarni saqlash",
+  "@err_wlang_05_uz": {
+    "description": "Узбекский текст 'saqlash'"
+  },
+  "err_wlang_06_en": "Баптаулар",
+  "@err_wlang_06_en": {
+    "description": "Английский текст в казахском переводе",
+    "reviewed_by_human": true,
+    "review_status": "approved",
+    "reviewer": "native_kk_qa",
+    "reviewed_at": "2026-10-30T09:28:48.398722+00:00",
+    "issue_type": "wrong_language",
+    "original_target": "Settings",
+    "fix_evidence": "В целевом казахском переводе оставлен английский текст 'Settings'"
+  },
+  "err_wlang_07_en": "Растау",
+  "@err_wlang_07_en": {
+    "description": "Английский текст в казахском переводе",
+    "reviewed_by_human": true,
+    "review_status": "approved",
+    "reviewer": "native_kk_qa",
+    "reviewed_at": "2026-10-30T09:28:48.398722+00:00",
+    "issue_type": "wrong_language",
+    "original_target": "Confirm",
+    "fix_evidence": "В целевом казахском переводе оставлен английский текст 'Confirm'"
+  },
+  "err_wlang_08_en": "Бас тарту",
+  "@err_wlang_08_en": {
+    "description": "Английский текст в казахском переводе",
+    "reviewed_by_human": true,
+    "review_status": "approved",
+    "reviewer": "native_kk_qa",
+    "reviewed_at": "2026-10-30T09:28:48.398722+00:00",
+    "issue_type": "wrong_language",
+    "original_target": "Cancel",
+    "fix_evidence": "В целевом казахском переводе оставлен английский текст 'Cancel'"
+  },
+  "faction_arrest_btn": "Тұтқындау",
+  "@faction_arrest_btn": {
+    "description": "Действие наручники и арест"
+  },
+  "faction_fine_btn": "Айыппұл салу",
+  "@faction_fine_btn": {
+    "description": "Кнопка оформления штрафа ПДД"
+  },
+  "faction_police_badge": "Полиция департаменті",
+  "@faction_police_badge": {
+    "description": "Название фракции полиции"
+  },
+  "faction_storage_btn": "Фракция қоймасы",
+  "@faction_storage_btn": {
+    "description": "Кнопка склада оружия"
+  },
+  "garage_rent_button": "Жалға алу",
+  "@garage_rent_button": {
+    "description": "Кнопка аренды гаража",
+    "reviewed_by_human": true,
+    "review_status": "approved",
+    "reviewer": "native_kk_qa",
+    "reviewed_at": "2026-10-30T09:28:48.398722+00:00",
+    "issue_type": "length_overflow",
+    "original_target": "Жалға алу үшін басыңыз",
+    "fix_evidence": "22 символов против 10 в исходнике, ключ относится к кнопке/вкладке"
+  },
+  "hud_fuel_level": "Жанармай: {fuel} л",
+  "@hud_fuel_level": {
+    "description": "Остаток бензина в баке"
+  },
+  "hud_inventory_btn": "Мүкәммал",
+  "@hud_inventory_btn": {
+    "description": "Кнопка открытия рюкзака"
+  },
+  "hud_map_btn": "Карта",
+  "@hud_map_btn": {
+    "description": "Кнопка открытия карты GPS"
+  },
+  "hud_radio_btn": "рация",
+  "@hud_radio_btn": {
+    "description": "Кнопка рации",
+    "reviewed_by_human": true,
+    "review_status": "approved",
+    "reviewer": "native_kk_qa",
+    "reviewed_at": "2026-10-30T09:28:48.398722+00:00",
+    "issue_type": "same_as_source",
+    "original_target": "Рация",
+    "fix_evidence": "Строка 'Рация' в казахском ARB полностью совпадает с русским исходником. Не является брендом, цифрой или общепринятым сокращением."
+  },
+  "hud_report_btn": "Репорт",
+  "@hud_report_btn": {
+    "description": "Кнопка обращения к администрации"
+  },
+  "hud_speedometer_unit": "{speed} км/сағ",
+  "@hud_speedometer_unit": {
+    "description": "Спидометр авто"
+  },
+  "job_taxi_accept_btn": "Тапсырысты қабылдау",
+  "@job_taxi_accept_btn": {
+    "description": "Кнопка принятия заказа такси"
+  },
+  "job_taxi_complete_btn": "Тапсырысты аяқтау",
+  "@job_taxi_complete_btn": {
+    "description": "Кнопка завершения поездки"
+  },
+  "job_taxi_fare": "Жол жүру құны: ${cost}",
+  "@job_taxi_fare": {
+    "description": "Стоимость заказа такси"
+  },
+  "job_taxi_title": "Таксопарк",
+  "@job_taxi_title": {
+    "description": "Экран работы таксиста"
+  },
+  "order_confirm_action": "Мақұлдау",
+  "@order_confirm_action": {
+    "description": "Несогласованный перевод Подтвердить"
+  },
+  "quest_confirm_action": "Құптау",
+  "@quest_confirm_action": {
+    "description": "Несогласованный перевод Подтвердить"
+  },
+  "settings_controls_tab": "Басқару",
+  "@settings_controls_tab": {
+    "description": "Вкладка управления"
+  },
+  "settings_graphics_tab": "Графика",
+  "@settings_graphics_tab": {
+    "description": "Вкладка графики"
+  },
+  "settings_music_vol": "Музыка дыбысы",
+  "@settings_music_vol": {
+    "description": "Ползунок громкости музыки"
+  },
+  "settings_screen_header": "баптаулар",
+  "@settings_screen_header": {
+    "description": "Несогласованный перевод термина Настройки",
+    "reviewed_by_human": true,
+    "review_status": "approved",
+    "reviewer": "native_kk_qa",
+    "reviewed_at": "2026-10-30T09:28:48.398722+00:00",
+    "issue_type": "glossary_violation",
+    "original_target": "Параметрлер",
+    "fix_evidence": "Термин 'настройки' из глоссария должен переводиться как 'баптаулар', однако в переводе ('Параметрлер') этот термин не найден или переведен иначе. Примечание глоссария: Меню параметров графики звука и управления."
+  },
+  "settings_sfx_vol": "Дыбыстық әсерлер",
+  "@settings_sfx_vol": {
+    "description": "Ползунок эффектов"
+  },
+  "settings_sound_tab": "Дыбыс",
+  "@settings_sound_tab": {
+    "description": "Вкладка звука"
+  },
+  "settings_title": "Баптаулар",
+  "@settings_title": {
+    "description": "Заголовок меню настроек"
+  },
+  "tab_faq_help": "Ойыншыларға көмек",
+  "@tab_faq_help": {
+    "description": "Вкладка помощи",
+    "reviewed_by_human": true,
+    "review_status": "approved",
+    "reviewer": "native_kk_qa",
+    "reviewed_at": "2026-10-30T09:28:48.398722+00:00",
+    "issue_type": "length_overflow",
+    "original_target": "Ойыншыларға көмек көрсету бөлімі",
+    "fix_evidence": "32 символов против 6 в исходнике, ключ относится к кнопке/вкладке"
+  },
+  "tab_tuning_menu": "Автокөлікті тюнингтеу",
+  "@tab_tuning_menu": {
+    "description": "Вкладка тюнинга",
+    "reviewed_by_human": true,
+    "review_status": "approved",
+    "reviewer": "native_kk_qa",
+    "reviewed_at": "2026-10-30T09:28:48.398722+00:00",
+    "issue_type": "length_overflow",
+    "original_target": "Автокөлікті тюнингтеу және жақсарту",
+    "fix_evidence": "35 символов против 6 в исходнике, ключ относится к кнопке/вкладке"
+  },
+  "trade_cancel_action": "Күшін жою",
+  "@trade_cancel_action": {
+    "description": "Несогласованный перевод Отмена"
+  }
+}

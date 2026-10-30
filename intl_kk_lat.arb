@@ -1,0 +1,527 @@
+{
+  "@@locale": "kk",
+  "app_name": "Grand Mobile",
+  "@app_name": {
+    "description": "Название игры (бренд)"
+  },
+  "audio_settings_btn": "Qondyrğylar",
+  "@audio_settings_btn": {
+    "description": "Несогласованный перевод термина Настройки"
+  },
+  "bank_atm_title": "Bankomat",
+  "@bank_atm_title": {
+    "description": "Экран банкомата"
+  },
+  "bank_balance_lbl": "Karta teñgerimi: ${amount}",
+  "@bank_balance_lbl": {
+    "description": "Остаток на счете"
+  },
+  "bank_deposit_btn": "Aqşa salu",
+  "@bank_deposit_btn": {
+    "description": "Кнопка пополнения"
+  },
+  "bank_transfer_btn": "Audaru",
+  "@bank_transfer_btn": {
+    "description": "Кнопка перевода игроку"
+  },
+  "bank_withdraw_btn": "Aqşa şeşu",
+  "@bank_withdraw_btn": {
+    "description": "Кнопка снятия наличных"
+  },
+  "bike_rent_action": "Arendalau",
+  "@bike_rent_action": {
+    "description": "Несогласованный перевод Арендовать"
+  },
+  "boat_rent_action": "Prokatqa alu",
+  "@boat_rent_action": {
+    "description": "Несогласованный перевод Арендовать"
+  },
+  "btn_buy_car": "Satyp alu batyrmasyn basyñyz",
+  "@btn_buy_car": {
+    "description": "Кнопка покупки авто"
+  },
+  "btn_equip_weapon": "Qarudy qolyñyzğa tağyp alyñyz",
+  "@btn_equip_weapon": {
+    "description": "Кнопка экипировки"
+  },
+  "btn_exit_vehicle": "Kölikten dereu şyğu üşin basyñyz",
+  "@btn_exit_vehicle": {
+    "description": "Кнопка выхода из авто"
+  },
+  "btn_refuel_car": "Janarmay qūyu stantsiyasynda toltyru",
+  "@btn_refuel_car": {
+    "description": "Кнопка заправки"
+  },
+  "btn_repair_car": "Kölikti şeberhanada tolyq jöndeu",
+  "@btn_repair_car": {
+    "description": "Кнопка ремонта"
+  },
+  "btn_spawn_enter": "Server älemine kiru üşin osynda basyñyz",
+  "@btn_spawn_enter": {
+    "description": "Кнопка входа"
+  },
+  "chat_settings_btn": "Retteuler",
+  "@chat_settings_btn": {
+    "description": "Несогласованный перевод термина Настройки"
+  },
+  "common_back_btn": "Artqa",
+  "@common_back_btn": {
+    "description": "Кнопка назад"
+  },
+  "common_cancel_btn": "Bas tartu",
+  "@common_cancel_btn": {
+    "description": "Кнопка отмены"
+  },
+  "common_close_btn": "Jabu",
+  "@common_close_btn": {
+    "description": "Кнопка закрыть"
+  },
+  "common_confirm_btn": "Rastau",
+  "@common_confirm_btn": {
+    "description": "Кнопка подтверждения"
+  },
+  "common_fps_counter": "{count} FPS",
+  "@common_fps_counter": {
+    "description": "Счетчик кадров"
+  },
+  "common_level_badge": "LVL {lvl}",
+  "@common_level_badge": {
+    "description": "Бейдж уровня игрока"
+  },
+  "common_money_format": "${amount}",
+  "@common_money_format": {
+    "description": "Формат денег"
+  },
+  "common_no": "Joq",
+  "@common_no": {
+    "description": "Кнопка Нет"
+  },
+  "common_ok": "OK",
+  "@common_ok": {
+    "description": "Кнопка подтверждения"
+  },
+  "common_online_status": "Onlayn: {count}/1000",
+  "@common_online_status": {
+    "description": "Статус онлайна на сервере"
+  },
+  "common_save_btn": "Saqtau",
+  "@common_save_btn": {
+    "description": "Кнопка сохранить"
+  },
+  "common_yes": "İä",
+  "@common_yes": {
+    "description": "Кнопка Да"
+  },
+  "dialog_cancel_action": "Boldyrmau",
+  "@dialog_cancel_action": {
+    "description": "Несогласованный перевод Отмена"
+  },
+  "err_gloss_01_menu": "Bölimge kiru",
+  "@err_gloss_01_menu": {
+    "description": "Меню фракций (бөлім вместо фракция)"
+  },
+  "err_gloss_02_msg": "Öz klanyñyzdy qūru",
+  "@err_gloss_02_msg": {
+    "description": "Клан вместо отбасы"
+  },
+  "err_gloss_03_shop": "1000 Ülken monetalar satyp alu",
+  "@err_gloss_03_shop": {
+    "description": "Үлкен монеталар вместо Grand Coins"
+  },
+  "err_gloss_04_biz": "Tabysty käsip satyp alu",
+  "@err_gloss_04_biz": {
+    "description": "кәсіп вместо бизнес"
+  },
+  "err_gloss_05_warn": "Äkimşilikten eskertu aldyñyz",
+  "@err_gloss_05_warn": {
+    "description": "ескерту вместо варн"
+  },
+  "err_gloss_06_truck": "Jük köligin jalğa alu",
+  "@err_gloss_06_truck": {
+    "description": "жүк көлігі вместо фура"
+  },
+  "err_gloss_07_donate": "Qayyrymdylyq dükenin aşu",
+  "@err_gloss_07_donate": {
+    "description": "қайырымдылық вместо донат"
+  },
+  "err_gloss_08_pass": "Premium şayqas rūqsatnamasyn alu",
+  "@err_gloss_08_pass": {
+    "description": "шайқас рұқсатнамасы"
+  },
+  "err_gloss_09_mute": "Siz 30 minutqa çat tyyymyn aldyñyz",
+  "@err_gloss_09_mute": {
+    "description": "чат тыйымы вместо мут"
+  },
+  "err_gloss_10_gc": "Esepşottağy altyn teñgeler",
+  "@err_gloss_10_gc": {
+    "description": "алтын теңгелер вместо ГК"
+  },
+  "err_mt_01_click": "Bir klikte satyp alu",
+  "@err_mt_01_click": {
+    "description": "Калька 'в один клик'"
+  },
+  "err_mt_02_click": "1 klikte tapsyrys beru",
+  "@err_mt_02_click": {
+    "description": "Калька 'в 1 клик'"
+  },
+  "err_mt_03_press": "Üstine basyñyz ekrannyñ jalğastyru üşin",
+  "@err_mt_03_press": {
+    "description": "Калька 'нажмите на' + SVO"
+  },
+  "err_mt_04_during": "Sağat ağymynda jeñildik jüredi",
+  "@err_mt_04_during": {
+    "description": "Калька 'в течение' -> ағымында"
+  },
+  "err_mt_05_during": "Kün ağymynda ayyppūl joyylady",
+  "@err_mt_05_during": {
+    "description": "Калька 'в течение дня'"
+  },
+  "err_mt_06_mistake": "Sizge qatelik boyynşa ayyppūl salyndy",
+  "@err_mt_06_mistake": {
+    "description": "Калька 'по ошибке'"
+  },
+  "err_mt_07_order": "Kezek boyynşa tūryñyzdar",
+  "@err_mt_07_order": {
+    "description": "Калька 'по порядку'"
+  },
+  "err_mt_08_svo": "Aşyñyz baptaulardy oyynnyñ",
+  "@err_mt_08_svo": {
+    "description": "SVO порядок слов"
+  },
+  "err_mt_09_svo": "Tañdañyz öz serveriñizdi",
+  "@err_mt_09_svo": {
+    "description": "SVO порядок слов"
+  },
+  "err_ortho_01_err": "Baylanys kate oryn aldy",
+  "@err_ortho_01_err": {
+    "description": "кате вместо қате"
+  },
+  "err_ortho_02_and": "Politsiya jane jedel järdem",
+  "@err_ortho_02_and": {
+    "description": "жане вместо және"
+  },
+  "err_ortho_03_for": "Tyuning uşin bölşekter",
+  "@err_ortho_03_for": {
+    "description": "ушин вместо үшін"
+  },
+  "err_ortho_04_help": "Jedel komek jolda keledi",
+  "@err_ortho_04_help": {
+    "description": "комек вместо көмек"
+  },
+  "err_ortho_05_room": "Fraktsiyanyñ demalys bolmesi",
+  "@err_ortho_05_room": {
+    "description": "болме вместо бөлме"
+  },
+  "err_ortho_06_fine": "Tölenbegen ayyppuldy töleñiz",
+  "@err_ortho_06_fine": {
+    "description": "айыппул вместо айыппұл"
+  },
+  "err_ortho_07_money": "Sizde akşa jetkiliksiz",
+  "@err_ortho_07_money": {
+    "description": "акша вместо ақша"
+  },
+  "err_ortho_08_last": "Serverge songy kiru uaqyty",
+  "@err_ortho_08_last": {
+    "description": "сонгы вместо соңғы"
+  },
+  "err_ortho_09_retry": "Bir minuttan soñ kaytadan köriñiz",
+  "@err_ortho_09_retry": {
+    "description": "кайтадан вместо қайтадан"
+  },
+  "err_ph_01_msg": "Oyynşyda {name} bar bolğany {cnt} alğaşqy kömek qobdişasy qaldy",
+  "@err_ph_01_msg": {
+    "description": "Уведомление об инвентаре"
+  },
+  "err_ph_02_msg": "Server {min} minuttan keyin qayta jükteledi",
+  "@err_ph_02_msg": {
+    "description": "Оповещение рестарта"
+  },
+  "err_ph_03_msg": "Siz ${amount} aqşa audardyñyz",
+  "@err_ph_03_msg": {
+    "description": "Перевод денег (пропущен {player})"
+  },
+  "err_ph_04_msg": "Ayyppūl tölendi: ${price}",
+  "@err_ph_04_msg": {
+    "description": "Оплата штрафа"
+  },
+  "err_ph_05_msg": "Keyipker deñgeyi {Level} deñgeyine köterildi!",
+  "@err_ph_05_msg": {
+    "description": "Повышение уровня (регистр {Level})"
+  },
+  "err_ph_06_msg": "Äkimşi {admin} sizge mut berdi",
+  "@err_ph_06_msg": {
+    "description": "Мут (пропущен {time})"
+  },
+  "err_ph_07_msg": "Siz biznesti ${price} bağasyna sattyñyz ({extra_id})",
+  "@err_ph_07_msg": {
+    "description": "Лишний плейсхолдер {extra_id}"
+  },
+  "err_ph_08_msg": "Oyynşy {nick} sizdi otbasyna şaqyrady {family",
+  "@err_ph_08_msg": {
+    "description": "Несбалансированная скобка"
+  },
+  "err_ph_09_msg": "Reystiñ ayaqtaluyna qaldy",
+  "@err_ph_09_msg": {
+    "description": "Полностью потерян плейсхолдер"
+  },
+  "err_plur_01_cars": "{count} avtokölik bar",
+  "@err_plur_01_cars": {
+    "description": "Гараж авто (ICU потерян)"
+  },
+  "err_plur_02_days": "{count, plural, one{Qaldy {count} kün}}",
+  "@err_plur_02_days": {
+    "description": "Срок аренды (нет формы other)"
+  },
+  "err_plur_03_items": "mükämmalda zattar joq",
+  "@err_plur_03_items": {
+    "description": "Инвентарь предметов"
+  },
+  "err_plur_04_players": "{cnt, plural, one{{cnt} oyynşy jaqyn} other{{cnt} oyynşy jaqyn}}",
+  "@err_plur_04_players": {
+    "description": "Переменная {cnt} вместо {count}"
+  },
+  "err_plur_05_warns": "{count, plural, one{{count} varn}",
+  "@err_plur_05_warns": {
+    "description": "Сломанная скобка в ICU"
+  },
+  "err_plur_06_coins": "{count} Grand Coins monetalary",
+  "@err_plur_06_coins": {
+    "description": "Пропуск ICU синтаксиса"
+  },
+  "err_plur_07_hours": "{hours, plural, one{{hours} sağat}}",
+  "@err_plur_07_hours": {
+    "description": "Нет формы other"
+  },
+  "err_plur_08_tickets": "{count, plural, =1{{count} bilet}}",
+  "@err_plur_08_tickets": {
+    "description": "Отсутствует other"
+  },
+  "err_plur_09_tasks": "{tasks, plural, one{{tasks} tapsyrma} other{{tasks} tapsyrma}}",
+  "@err_plur_09_tasks": {
+    "description": "Неверное имя переменной tasks"
+  },
+  "err_same_01_btn": "Nastroyki grafiki",
+  "@err_same_01_btn": {
+    "description": "Кнопка настроек"
+  },
+  "err_same_02_title": "Garaj igroka",
+  "@err_same_02_title": {
+    "description": "Заголовок гаража"
+  },
+  "err_same_03_action": "Kupit biznes",
+  "@err_same_03_action": {
+    "description": "Кнопка покупки бизнеса"
+  },
+  "err_same_04_btn": "Vyyti iz igry",
+  "@err_same_04_btn": {
+    "description": "Кнопка выхода"
+  },
+  "err_same_05_lbl": "Liçnyy transport",
+  "@err_same_05_lbl": {
+    "description": "Надпись меню"
+  },
+  "err_same_06_msg": "Dobro pojalovat na server Grand Mobile!",
+  "@err_same_06_msg": {
+    "description": "Приветствие"
+  },
+  "err_same_07_btn": "Smenit skin",
+  "@err_same_07_btn": {
+    "description": "Кнопка гардероба"
+  },
+  "err_same_08_lbl": "Spisok naruşiteley",
+  "@err_same_08_lbl": {
+    "description": "Админ панель"
+  },
+  "err_same_09_tab": "İstoriya ştrafov",
+  "@err_same_09_tab": {
+    "description": "Вкладка ГИБДД"
+  },
+  "err_same_10_btn": "Oplatit nalogi",
+  "@err_same_10_btn": {
+    "description": "Кнопка налоговой"
+  },
+  "err_suff_01_target": "{player}-ğa sälemdemeni jetkizu üşin baryñyz",
+  "@err_suff_01_target": {
+    "description": "Жесткий аффикс {player}-ға"
+  },
+  "err_suff_02_name": "Kiltterdi {name}-ge beru",
+  "@err_suff_02_name": {
+    "description": "Жесткий аффикс {name}-ге"
+  },
+  "err_suff_03_nick": "{nick}-nyñ köligi",
+  "@err_suff_03_nick": {
+    "description": "Жесткий аффикс {nick}-ның"
+  },
+  "err_suff_04_target": "Siz {sender}-dan aqşa audarymyn aldyñyz",
+  "@err_suff_04_target": {
+    "description": "Жесткий аффикс {sender}-дан"
+  },
+  "err_suff_05_player": "Politsiya {player}-ny izdeuge jariyalady",
+  "@err_suff_05_player": {
+    "description": "Жесткий аффикс {player}-ны"
+  },
+  "err_suff_06_friend": "{friend}-men tanysyñyz",
+  "@err_suff_06_friend": {
+    "description": "Жесткий аффикс {friend}-мен"
+  },
+  "err_suff_07_user": "{user}-ğa qoñyrau şalu",
+  "@err_suff_07_user": {
+    "description": "Жесткий аффикс {user}-ға"
+  },
+  "err_suff_08_lvl": "{lvl}-den joğary oyynşylarğa qoljetimdi",
+  "@err_suff_08_lvl": {
+    "description": "Жесткий аффикс {lvl}-ден"
+  },
+  "err_suff_09_count": "{count}-dan astam jäşik jinau",
+  "@err_suff_09_count": {
+    "description": "Жесткий аффикс {count}-дан"
+  },
+  "err_suff_10_target": "{target}-di baqylau",
+  "@err_suff_10_target": {
+    "description": "Жесткий аффикс {target}-ді"
+  },
+  "err_untrans_05_btn": "",
+  "@err_untrans_05_btn": {
+    "description": "Кнопка выхода из семьи"
+  },
+  "err_wlang_01_uz": "Menyuni ochish uchun bosing",
+  "@err_wlang_01_uz": {
+    "description": "Узбекский текст 'uchun bosing'"
+  },
+  "err_wlang_02_uz": "Haydovchilik guvohnomasi kerak",
+  "@err_wlang_02_uz": {
+    "description": "Узбекский текст 'kerak'"
+  },
+  "err_wlang_03_uz": "Ushbu bo'lim bo'sh",
+  "@err_wlang_03_uz": {
+    "description": "Узбекский текст 'bo'lim'"
+  },
+  "err_wlang_04_uz": "O'yinga xush kelibsiz",
+  "@err_wlang_04_uz": {
+    "description": "Узбекский текст 'xush kelibsiz'"
+  },
+  "err_wlang_05_uz": "O'zgarishlarni saqlash",
+  "@err_wlang_05_uz": {
+    "description": "Узбекский текст 'saqlash'"
+  },
+  "err_wlang_06_en": "Settings",
+  "@err_wlang_06_en": {
+    "description": "Английский текст в казахском переводе"
+  },
+  "err_wlang_07_en": "Confirm",
+  "@err_wlang_07_en": {
+    "description": "Английский текст в казахском переводе"
+  },
+  "err_wlang_08_en": "Cancel",
+  "@err_wlang_08_en": {
+    "description": "Английский текст в казахском переводе"
+  },
+  "faction_arrest_btn": "Tūtqyndau",
+  "@faction_arrest_btn": {
+    "description": "Действие наручники и арест"
+  },
+  "faction_fine_btn": "Ayyppūl salu",
+  "@faction_fine_btn": {
+    "description": "Кнопка оформления штрафа ПДД"
+  },
+  "faction_police_badge": "Politsiya departamenti",
+  "@faction_police_badge": {
+    "description": "Название фракции полиции"
+  },
+  "faction_storage_btn": "Fraktsiya qoymasy",
+  "@faction_storage_btn": {
+    "description": "Кнопка склада оружия"
+  },
+  "garage_rent_button": "Jalğa alu üşin basyñyz",
+  "@garage_rent_button": {
+    "description": "Кнопка аренды гаража"
+  },
+  "hud_fuel_level": "Janarmay: {fuel} l",
+  "@hud_fuel_level": {
+    "description": "Остаток бензина в баке"
+  },
+  "hud_inventory_btn": "Mükämmal",
+  "@hud_inventory_btn": {
+    "description": "Кнопка открытия рюкзака"
+  },
+  "hud_map_btn": "Karta",
+  "@hud_map_btn": {
+    "description": "Кнопка открытия карты GPS"
+  },
+  "hud_radio_btn": "Ratsiya",
+  "@hud_radio_btn": {
+    "description": "Кнопка рации"
+  },
+  "hud_report_btn": "Report",
+  "@hud_report_btn": {
+    "description": "Кнопка обращения к администрации"
+  },
+  "hud_speedometer_unit": "{speed} km/sağ",
+  "@hud_speedometer_unit": {
+    "description": "Спидометр авто"
+  },
+  "job_taxi_accept_btn": "Tapsyrysty qabyldau",
+  "@job_taxi_accept_btn": {
+    "description": "Кнопка принятия заказа такси"
+  },
+  "job_taxi_complete_btn": "Tapsyrysty ayaqtau",
+  "@job_taxi_complete_btn": {
+    "description": "Кнопка завершения поездки"
+  },
+  "job_taxi_fare": "Jol jüru qūny: ${cost}",
+  "@job_taxi_fare": {
+    "description": "Стоимость заказа такси"
+  },
+  "job_taxi_title": "Taksopark",
+  "@job_taxi_title": {
+    "description": "Экран работы таксиста"
+  },
+  "order_confirm_action": "Maqūldau",
+  "@order_confirm_action": {
+    "description": "Несогласованный перевод Подтвердить"
+  },
+  "quest_confirm_action": "Qūptau",
+  "@quest_confirm_action": {
+    "description": "Несогласованный перевод Подтвердить"
+  },
+  "settings_controls_tab": "Basqaru",
+  "@settings_controls_tab": {
+    "description": "Вкладка управления"
+  },
+  "settings_graphics_tab": "Grafika",
+  "@settings_graphics_tab": {
+    "description": "Вкладка графики"
+  },
+  "settings_music_vol": "Muzyka dybysy",
+  "@settings_music_vol": {
+    "description": "Ползунок громкости музыки"
+  },
+  "settings_screen_header": "Parametrler",
+  "@settings_screen_header": {
+    "description": "Несогласованный перевод термина Настройки"
+  },
+  "settings_sfx_vol": "Dybystyq äserler",
+  "@settings_sfx_vol": {
+    "description": "Ползунок эффектов"
+  },
+  "settings_sound_tab": "Dybys",
+  "@settings_sound_tab": {
+    "description": "Вкладка звука"
+  },
+  "settings_title": "Baptaular",
+  "@settings_title": {
+    "description": "Заголовок меню настроек"
+  },
+  "tab_faq_help": "Oyynşylarğa kömek körsetu bölimi",
+  "@tab_faq_help": {
+    "description": "Вкладка помощи"
+  },
+  "tab_tuning_menu": "Avtokölikti tyuningteu jäne jaqsartu",
+  "@tab_tuning_menu": {
+    "description": "Вкладка тюнинга"
+  },
+  "trade_cancel_action": "Küşin joyu",
+  "@trade_cancel_action": {
+    "description": "Несогласованный перевод Отмена"
+  }
+}
