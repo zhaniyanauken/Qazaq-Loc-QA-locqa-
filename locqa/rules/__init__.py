@@ -63,6 +63,10 @@ class QAEngine:
 
         # Sort keys deterministically
         for key in sorted(all_keys):
+            if key == "currencySymbol":
+                # Explicitly documented in Grand Mobile handout: currencySymbol uses private-use font char, not an error
+                continue
+
             src = sources.get(key)
             tgt = targets.get(key)
 

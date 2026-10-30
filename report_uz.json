@@ -1,1 +1,244 @@
-[]
+[
+  {
+    "key": "slot_machine_jackpot_help",
+    "issue_type": "orthography",
+    "severity": "medium",
+    "source": "ДЖЕКПОТ",
+    "target": "jекпот",
+    "evidence": "O'zbekcha lotin yozuvidagi matnda kirill harflari aralashib ketgan",
+    "suggestion": "",
+    "confidence": 0.95,
+    "reviewed_by_human": true
+  },
+  {
+    "key": "marketplace_card_buy_button",
+    "issue_type": "length_overflow",
+    "severity": "high",
+    "source": "КУПИТЬ КАРТОЙ",
+    "target": "Bank kartasi bilan sotib olish",
+    "evidence": "Tugma matni o'ta uzun (30 belgi, manbada 13)",
+    "suggestion": "Bank",
+    "confidence": 0.92,
+    "reviewed_by_human": true
+  },
+  {
+    "key": "police_set_on_vehicle",
+    "issue_type": "orthography",
+    "severity": "medium",
+    "source": "установить на авто",
+    "target": "Mashinaга o‘rnatish",
+    "evidence": "O'zbekcha lotin yozuvidagi matnda kirill harflari aralashib ketgan",
+    "suggestion": "",
+    "confidence": 0.95,
+    "reviewed_by_human": true
+  },
+  {
+    "key": "police_storage_confirmation",
+    "issue_type": "orthography",
+    "severity": "medium",
+    "source": "Вы действительно хотите \nснять номер на сохранение?",
+    "target": "Davlat raqamini yechib olib,\nomборga saqlashni xohlaysizmi?",
+    "evidence": "O'zbekcha lotin yozuvidagi matnda kirill harflari aralashib ketgan",
+    "suggestion": "",
+    "confidence": 0.95,
+    "reviewed_by_human": true
+  },
+  {
+    "key": "upgrade_auto",
+    "issue_type": "orthography",
+    "severity": "medium",
+    "source": "Улучшить авто",
+    "target": "Mashинаni yangilash",
+    "evidence": "O'zbekcha lotin yozuvidagi matnda kirill harflari aralashib ketgan",
+    "suggestion": "",
+    "confidence": 0.95,
+    "reviewed_by_human": true
+  },
+  {
+    "key": "drag_race_education_0",
+    "issue_type": "orthography",
+    "severity": "medium",
+    "source": "Добро пожаловать на ивент Drag Racing! Тебе предстоит пройти большую сюжетную линию, затюнинговать свой автомобиль, а также побороться за крутые призы в рейтинговых гонках! Но для начала тебе нужно выбрать свой первый автомобиль. На выбор представлено три разных автомобиля, среди которых ты можешь выбрать то, что тебе по вкусу. В будущем остальные автомобили можно будет открыть при помощи специальных карточек.",
+    "target": "Drag Racing iventiga xush kelibsiz! Siz katta syujetdan o‘tasiz, mashinangizni tyunинг qilasiz va reyting poygalarida zo‘r sovrinlar uchun bellashasiz! Avval esa birinchi mashinangizni tanlashingiz kerak. Xohishingizga ko‘ra uchta mashinadan birini tanlashingiz mumkin. Keyin boshqa mashinalar maxsus kartalar orqali ochiladi.",
+    "evidence": "O'zbekcha lotin yozuvidagi matnda kirill harflari aralashib ketgan",
+    "suggestion": "",
+    "confidence": 0.95,
+    "reviewed_by_human": true
+  },
+  {
+    "key": "arena_exit_text",
+    "issue_type": "orthography",
+    "severity": "medium",
+    "source": "Выход\nс арены",
+    "target": "Arenaдан\nchiqish",
+    "evidence": "O'zbekcha lotin yozuvidagi matnda kirill harflari aralashib ketgan",
+    "suggestion": "",
+    "confidence": 0.95,
+    "reviewed_by_human": true
+  },
+  {
+    "key": "arena_close_title",
+    "issue_type": "orthography",
+    "severity": "medium",
+    "source": "Вы действительно\nхотите покинуть арену?",
+    "target": "Arenaдан chiqmoqchimisiz?",
+    "evidence": "O'zbekcha lotin yozuvidagi matnda kirill harflari aralashib ketgan",
+    "suggestion": "",
+    "confidence": 0.95,
+    "reviewed_by_human": true
+  },
+  {
+    "key": "arena_direct_exit_message",
+    "issue_type": "orthography",
+    "severity": "medium",
+    "source": "Вы действительно хотите покинуть арену?",
+    "target": "Arenaдан chiqmoqchimisiz?",
+    "evidence": "O'zbekcha lotin yozuvidagi matnda kirill harflari aralashib ketgan",
+    "suggestion": "",
+    "confidence": 0.95,
+    "reviewed_by_human": true
+  },
+  {
+    "key": "arena_close",
+    "issue_type": "orthography",
+    "severity": "medium",
+    "source": "Выйти с арены",
+    "target": "Arenaдан chiqish",
+    "evidence": "O'zbekcha lotin yozuvidagi matnda kirill harflari aralashib ketgan",
+    "suggestion": "",
+    "confidence": 0.95,
+    "reviewed_by_human": true
+  },
+  {
+    "key": "arena_back",
+    "issue_type": "orthography",
+    "severity": "medium",
+    "source": "Вернуться на арену",
+    "target": "Arenaга qaytish",
+    "evidence": "O'zbekcha lotin yozuvidagi matnda kirill harflari aralashib ketgan",
+    "suggestion": "",
+    "confidence": 0.95,
+    "reviewed_by_human": true
+  },
+  {
+    "key": "expeditionLeftMinute",
+    "issue_type": "orthography",
+    "severity": "medium",
+    "source": "минута",
+    "target": "daqiqа",
+    "evidence": "O'zbekcha lotin yozuvidagi matnda kirill harflari aralashib ketgan",
+    "suggestion": "",
+    "confidence": 0.95,
+    "reviewed_by_human": true
+  },
+  {
+    "key": "edu_title_hud_change_buttons",
+    "issue_type": "untranslated",
+    "severity": "high",
+    "source": "Положение кнопок в худе",
+    "target": "",
+    "evidence": "O'zbekcha tarjima mavjud emas (bo'sh qator)",
+    "suggestion": "",
+    "confidence": 1.0,
+    "reviewed_by_human": true
+  },
+  {
+    "key": "edu_desc_hud_change_buttons",
+    "issue_type": "untranslated",
+    "severity": "high",
+    "source": "Кстати, кнопку в худе можно настраивать как тебе удобно. Для этого нужно зайти в раздел настроек в главном меню.",
+    "target": "",
+    "evidence": "O'zbekcha tarjima mavjud emas (bo'sh qator)",
+    "suggestion": "",
+    "confidence": 1.0,
+    "reviewed_by_human": true
+  },
+  {
+    "key": "edu_go_to_tablet_store",
+    "issue_type": "orthography",
+    "severity": "medium",
+    "source": "Первым делом заедем и купим тебе планшет, отправляйся по метке в круглосуточный магазин.",
+    "target": "Avvalo borib senga planshet sotib olamiz, belgi boʻyicha sutкаlik doʻkonga yoʻl ol.",
+    "evidence": "O'zbekcha lotin yozuvidagi matnda kirill harflari aralashib ketgan",
+    "suggestion": "",
+    "confidence": 0.95,
+    "reviewed_by_human": true
+  },
+  {
+    "key": "buyer_item_limit",
+    "issue_type": "untranslated",
+    "severity": "high",
+    "source": "Лимит на продажу ресурса исчерпан",
+    "target": "",
+    "evidence": "O'zbekcha tarjima mavjud emas (bo'sh qator)",
+    "suggestion": "",
+    "confidence": 1.0,
+    "reviewed_by_human": true
+  },
+  {
+    "key": "lnyRotateRoulette",
+    "issue_type": "orthography",
+    "severity": "medium",
+    "source": "КРУТИ РУЛЕТКУ",
+    "target": "ROULETKANI AYLANТIRING",
+    "evidence": "O'zbekcha lotin yozuvidagi matnda kirill harflari aralashib ketgan",
+    "suggestion": "",
+    "confidence": 0.95,
+    "reviewed_by_human": true
+  },
+  {
+    "key": "lnyFireHorseWay",
+    "issue_type": "orthography",
+    "severity": "medium",
+    "source": "ПУТЬ\nОГНЕННОЙ\nЛОШАДИ",
+    "target": "OLАVLI OT\nYO‘LI",
+    "evidence": "O'zbekcha lotin yozuvidagi matnda kirill harflari aralashib ketgan",
+    "suggestion": "",
+    "confidence": 0.95,
+    "reviewed_by_human": true
+  },
+  {
+    "key": "bigCatchTournamentsVictories",
+    "issue_type": "untranslated",
+    "severity": "high",
+    "source": "Побед в турнирах",
+    "target": "",
+    "evidence": "O'zbekcha tarjima mavjud emas (bo'sh qator)",
+    "suggestion": "",
+    "confidence": 1.0,
+    "reviewed_by_human": true
+  },
+  {
+    "key": "bigCatchFishActivityInfoPrefix",
+    "issue_type": "untranslated",
+    "severity": "high",
+    "source": "Показатель ",
+    "target": "",
+    "evidence": "O'zbekcha tarjima mavjud emas (bo'sh qator)",
+    "suggestion": "",
+    "confidence": 1.0,
+    "reviewed_by_human": true
+  },
+  {
+    "key": "festivalGameConfirmTargetPrefix",
+    "issue_type": "untranslated",
+    "severity": "high",
+    "source": "Игру в ",
+    "target": "",
+    "evidence": "O'zbekcha tarjima mavjud emas (bo'sh qator)",
+    "suggestion": "",
+    "confidence": 1.0,
+    "reviewed_by_human": true
+  },
+  {
+    "key": "schBannerEventTitle",
+    "issue_type": "orthography",
+    "severity": "medium",
+    "source": "ШКОЛЬНЫЙ ИВЕНТ",
+    "target": "MAKTAB IVЕNTI",
+    "evidence": "O'zbekcha lotin yozuvidagi matnda kirill harflari aralashib ketgan",
+    "suggestion": "",
+    "confidence": 0.95,
+    "reviewed_by_human": true
+  }
+]

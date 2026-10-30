@@ -82,6 +82,9 @@ class OrthographyRule(BaseRule):
             w_lower = w.lower()
             if w_lower in HOMOGLYPH_TYPO_MAP:
                 correct_word = HOMOGLYPH_TYPO_MAP[w_lower]
+                if correct_word.lower() == w_lower:
+                    continue
+
                 # Match original casing
                 if w.istitle():
                     correct_word = correct_word.capitalize()
@@ -117,28 +120,36 @@ class OrthographyRule(BaseRule):
             if "{" in token or "<" in token:
                 continue
 
-            clean_token = re.sub(r"[^\w]", "", token)
-            has_cyrillic = any(c in CYRILLIC_LETTERS for c in clean_token)
-            has_latin_homoglyph = any(c in LATIN_HOMOGLYPHS for c in clean_token)
+            # If token is hyphenated (e.g. BigBon-жарыс, Event-агенттік, VIP-мәртебе),
+            # check parts individually to avoid false positives on Latin brand names
+            sub_tokens = token.split("-") if "-" in token else [token]
+            for sub_tok in sub_tokens:
+                clean_token = re.sub(r"[^\w]", "", sub_tok)
+                if not clean_token:
+                    continue
 
-            if has_cyrillic and has_latin_homoglyph:
-                bad_chars = [c for c in clean_token if c in LATIN_HOMOGLYPHS]
-                evidence = (
-                    f"В кириллическом слове '{clean_token}' обнаружены скрытые латинские буквы-омоглифы: "
-                    f"{bad_chars}. Это вызывает сбои поиска и отображения шрифтов."
-                )
-                findings.append(
-                    Finding(
-                        key=key,
-                        issue_type=self.rule_id,
-                        severity=Severity.MEDIUM.value,
-                        source=source or "",
-                        target=target,
-                        evidence=evidence,
-                        suggestion="",
-                        confidence=0.95,
-                        reviewed_by_human=True
+                has_cyrillic = any(c in CYRILLIC_LETTERS for c in clean_token)
+                has_latin_homoglyph = any(c in LATIN_HOMOGLYPHS for c in clean_token)
+
+                # Must contain both Cyrillic and Latin homoglyphs in the exact same morpheme
+                if has_cyrillic and has_latin_homoglyph:
+                    bad_chars = [c for c in clean_token if c in LATIN_HOMOGLYPHS]
+                    evidence = (
+                        f"В кириллическом слове '{clean_token}' обнаружены скрытые латинские буквы-омоглифы: "
+                        f"{bad_chars}. Это вызывает сбои поиска и отображения шрифтов."
                     )
-                )
+                    findings.append(
+                        Finding(
+                            key=key,
+                            issue_type=self.rule_id,
+                            severity=Severity.MEDIUM.value,
+                            source=source or "",
+                            target=target,
+                            evidence=evidence,
+                            suggestion="",
+                            confidence=0.95,
+                            reviewed_by_human=True
+                        )
+                    )
 
         return findings
