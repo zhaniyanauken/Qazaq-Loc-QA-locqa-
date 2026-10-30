@@ -45,6 +45,12 @@ py -m locqa.cli check --source intl_ru.arb --target intl_kk.arb --glossary gloss
 .\locqa.bat uzbek --source intl_ru.arb --target intl_uz.arb --out report_uz.json
 ```
 
+### 6. Лингвистическая валидация по qazcorpus.kz и tbisozdik.kz
+```bash
+.\locqa.bat corpus --word "жалға алу"
+```
+Проверяет термин одновременно по **Национальному корпусу казахского языка** ([qazcorpus.kz](https://qazcorpus.kz/indexru.php)) и **Электронному словарю Института языкознания им. Ахмета Байтурсынулы** ([tbisozdik.kz](https://tbisozdik.kz/)). В `report.html` у каждой находки также встроены интерактивные ссылки на словарные статьи и корпус.
+
 ---
 
 ## 🔍 Каталог выявляемых ошибок (11 категорий)

@@ -171,6 +171,31 @@ def run_uzbek(args: argparse.Namespace) -> int:
     return 0
 
 
+def run_corpus(args: argparse.Namespace) -> int:
+    """Queries official Kazakh linguistic sources: tbisozdik.kz and qazcorpus.kz."""
+    from .corpus_client import KazakhLinguisticAuthority
+
+    word = args.word.strip()
+    if not word:
+        print("Error: Please provide a word or phrase with --word", file=sys.stderr)
+        return 1
+
+    print(f"[*] Validating term '{word}' across National Linguistic Resources...")
+    auth = KazakhLinguisticAuthority()
+    info = auth.validate_term(word)
+
+    print("\n--- НӘТИЖЕСІ (РЕЗУЛЬТАТЫ ПРОВЕРКИ) ---")
+    print(f"  Сөз (Термин):              {info['term']}")
+    print(f"  Сөздікте табылды:          {'ИӘ (ДА)' if info['in_dictionary'] else 'ЖОҚ (НЕТ)'}")
+    if info.get("dictionary_lemma"):
+        print(f"  Канондық лемма (Сөздік):  {info['dictionary_lemma']}")
+    print(f"  Ұлттық корпуста расталды:  {'ИӘ (ДА)' if info['corpus_attested'] else 'Нәтиже шектеулі / Жоқ'}")
+    print(f"\n  📖 tbisozdik.kz сілтемесі:  {info['sozdik_url']}")
+    print(f"  📚 qazcorpus.kz сілтемесі:  {info['corpus_url']}")
+    print("---------------------------------------\n")
+    return 0
+
+
 def main():
     parser = argparse.ArgumentParser(
         prog="locqa",
@@ -205,6 +230,10 @@ def main():
     uz_p.add_argument("--target", "-t", required=True, help="Path to intl_uz.arb")
     uz_p.add_argument("--out", "-o", default="report_uz.json", help="Output report JSON")
 
+    # Command: corpus
+    corp_p = subparsers.add_parser("corpus", help="Validate word/phrase against qazcorpus.kz and tbisozdik.kz")
+    corp_p.add_argument("--word", "-w", required=True, help="Kazakh word or phrase to validate")
+
     args = parser.parse_args()
 
     if args.subcommand == "check":
@@ -215,6 +244,8 @@ def main():
         sys.exit(run_transliterate(args))
     elif args.subcommand == "uzbek":
         sys.exit(run_uzbek(args))
+    elif args.subcommand == "corpus":
+        sys.exit(run_corpus(args))
     else:
         parser.print_help()
         sys.exit(0)

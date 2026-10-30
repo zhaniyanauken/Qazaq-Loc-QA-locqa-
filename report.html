@@ -208,10 +208,10 @@
         <div class="logo-badge">GM × QA</div>
         <div>
           <h1>Qazaq Loc QA — Отчет аудита локализации</h1>
-          <div class="subtitle">Grand Mobile • Decentrathon 6.0 • Автономный контроль качества казахского перевода</div>
+          <div class="subtitle">Grand Mobile • Decentrathon 6.0 • Верификация по Национальному корпусу (qazcorpus.kz) и словарю Тіл білімі институты (tbisozdik.kz)</div>
         </div>
       </div>
-      <div class="meta-tag" id="gen-time">Сгенерировано: 2026-10-30 09:58:24 UTC</div>
+      <div class="meta-tag" id="gen-time">Сгенерировано: 2026-10-30 10:17:15 UTC</div>
     </header>
 
     <div class="kpi-grid">
@@ -329,6 +329,12 @@
 
         const sevClass = "sev-" + item.severity.toLowerCase();
 
+        // Extract a representative clean word for dictionary/corpus links
+        const cleanRefText = (item.suggestion || item.target || item.source || "").replace(/[{}\[\]<>.,:;!?'"()]/g, " ").trim();
+        const refWord = cleanRefText.split(/\s+/)[0] || "";
+        const sozdikUrl = refWord ? `https://tbisozdik.kz/indexSoz.php?soz=${encodeURIComponent(refWord)}` : "https://tbisozdik.kz/";
+        const corpusUrl = refWord ? `https://qazcorpus.kz/_negizgi-korpus/index1.php?soz=${encodeURIComponent(refWord)}` : "https://qazcorpus.kz/";
+
         tr.innerHTML = `
           <td>
             <div class="key-badge">${escapeHtml(item.key)}</div>
@@ -358,6 +364,12 @@
               </div>
             ` : '<div style="color: var(--text-muted); font-size: 12px;">Требуется ручной ввод</div>'}
             <div class="evidence-box">${escapeHtml(item.evidence)}</div>
+            ${refWord ? `
+              <div style="margin-top: 6px; display: flex; gap: 6px; flex-wrap: wrap;">
+                <a href="${sozdikUrl}" target="_blank" rel="noopener noreferrer" style="font-size: 11px; color: #38bdf8; text-decoration: none; background: rgba(56, 189, 248, 0.1); border: 1px solid rgba(56, 189, 248, 0.25); padding: 2px 7px; border-radius: 4px;">📖 Сөздік (tbisozdik)</a>
+                <a href="${corpusUrl}" target="_blank" rel="noopener noreferrer" style="font-size: 11px; color: #a78bfa; text-decoration: none; background: rgba(167, 139, 250, 0.1); border: 1px solid rgba(167, 139, 250, 0.25); padding: 2px 7px; border-radius: 4px;">📚 Корпус (qazcorpus)</a>
+              </div>
+            ` : ''}
           </td>
           <td>
             ${item.reviewed_by_human ? `
