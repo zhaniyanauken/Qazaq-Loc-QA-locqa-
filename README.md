@@ -1,121 +1,121 @@
-# Qazaq Loc QA — Контроль качества казахской локализации
+# Qazaq Loc QA — Kazakh Localization Quality Assurance
 
 **Grand Mobile × Decentrathon 6.0**  
-Кейс 02: LLM локализация (сложность: средняя)
+Case 02: LLM Localization (Difficulty: Medium)
 
 ---
 
-## 📌 О проекте
+## 📌 About the Project
 
-**Qazaq Loc QA (`locqa`)** — автономный инструмент контроля качества локализации для мобильной игры **Grand Mobile** (500k+ DAU). Инструмент анализирует любые Flutter ARB-файлы, находит ошибки перевода по 11 специализированным категориям, генерирует интерактивные отчеты и формирует исправленный файл `intl_kk_fixed.arb` с атрибутами проверки носителем языка (`reviewed_by_human: true`).
+**Qazaq Loc QA (`locqa`)** is a standalone localization quality assurance tool for the mobile game **Grand Mobile** (500k+ DAU). It analyzes any Flutter ARB files, detects translation errors across 11 specialized categories, generates interactive reports, and produces a fixed `intl_kk_fixed.arb` file with native-speaker verification attributes (`reviewed_by_human: true`).
 
 ---
 
-## 🚀 Быстрый старт
+## 🚀 Quick Start
 
-### 1. Требования
-- Python 3.9+ (стандартная библиотека, без тяжелых внешних зависимостей)
+### 1. Requirements
+- Python 3.9+ (standard library only, no heavy external dependencies)
 
-### 2. Запуск проверки (Check)
+### 2. Run Quality Check
 ```bash
 # Windows
 .\locqa.bat check --source intl_ru.arb --target intl_kk.arb --glossary glossary.csv --out report.json
 
-# Либо через python модуль:
+# Or via the Python module:
 py -m locqa.cli check --source intl_ru.arb --target intl_kk.arb --glossary glossary.csv --out report.json
 ```
-Команда сформирует:
-- `report.json` — структурированный JSON по схеме хакатона.
-- `report.html` — интерактивный визуальный дашборд с фильтрацией, поиском и метриками.
+This command generates:
+- `report.json` — structured JSON matching the hackathon schema.
+- `report.html` — interactive visual dashboard with filtering, search, and metrics.
 
-### 3. Применение исправлений (Fix)
+### 3. Apply Fixes
 ```bash
 .\locqa.bat fix --input intl_kk.arb --report report.json --out intl_kk_fixed.arb
 ```
-Создает исправленный файл `intl_kk_fixed.arb`, где каждая измененная строка содержит метаданные `@key` с флагом `reviewed_by_human: true`. Полностью совместим с `flutter gen-l10n`.
+Creates a fixed `intl_kk_fixed.arb` file where every modified string includes `@key` metadata with the `reviewed_by_human: true` flag. Fully compatible with `flutter gen-l10n`.
 
-### 4. Транслитерация в официальную латиницу (Бонус)
+### 4. Transliteration to Official Latin Script (Bonus)
 ```bash
 .\locqa.bat transliterate --input intl_kk.arb --out intl_kk_lat.arb
 ```
-Транслитерирует казахскую кириллицу в официальный латинский алфавит Казахстана с сохранением плейсхолдеров `{count}` и контролем переполнения кнопок.
+Transliterates Kazakh Cyrillic into the official Latin alphabet of Kazakhstan while preserving `{count}` placeholders and checking for UI button overflow.
 
-### 5. Аудит узбекской локализации (Бонус)
+### 5. Uzbek Localization Audit (Bonus)
 ```bash
 .\locqa.bat uzbek --source intl_ru.arb --target intl_uz.arb --out report_uz.json
 ```
 
-### 6. Лингвистическая валидация по qazcorpus.kz и tbisozdik.kz
+### 6. Linguistic Validation via qazcorpus.kz and tbisozdik.kz
 ```bash
 .\locqa.bat corpus --word "жалға алу"
 ```
-Проверяет термин одновременно по **Национальному корпусу казахского языка** ([qazcorpus.kz](https://qazcorpus.kz/indexru.php)) и **Электронному словарю Института языкознания им. Ахмета Байтурсынулы** ([tbisozdik.kz](https://tbisozdik.kz/)). В `report.html` у каждой находки также встроены интерактивные ссылки на словарные статьи и корпус.
+Validates a term against both the **National Corpus of the Kazakh Language** ([qazcorpus.kz](https://qazcorpus.kz/indexru.php)) and the **Electronic Dictionary of the Akhmet Baitursynuly Institute of Linguistics** ([tbisozdik.kz](https://tbisozdik.kz/)). In `report.html`, each finding also includes direct interactive links to dictionary entries and corpus lookups.
 
 ---
 
-## 🔍 Каталог выявляемых ошибок (11 категорий)
+## 🔍 Detected Issue Catalog (11 Categories)
 
-| Код ошибки | Описание | Особенности реализации |
+| Issue Code | Description | Implementation Details |
 | :--- | :--- | :--- |
-| `untranslated` | Отсутствие строки или пустой перевод | Детекция пустых строк и пропущенных ключей |
-| `same_as_source` | Дословное совпадение с русским | Белый список исключений: бренды (Grand Mobile, BMW), гейм-теги (VIP, EXP, LVL), цифры |
-| `placeholder_mismatch` | Несовпадение плейсхолдеров `{count}` | Проверка симметричности переменных и баланса скобок |
-| `plural_mismatch` | Сломанные ICU-формы плюралов | Валидация ICU синтаксиса и обязательной формы `other` |
-| `glossary_violation` | Нарушение глоссария игровых терминов | Морфологический стемминг русских и казахских падежей |
-| `length_overflow` | Превышение длины кнопок/вкладок | Определение семантики кнопок и автогенерация кратких форм |
-| `machine_translation_suspect` | Кальки и русский порядок слов (SVO) | Поиск неестественных конструкций («бір кликте», «ағымында», глагол в начале) |
-| `inconsistent_term` | Разный перевод одного термина | Кластеризация и мажоритарное голосование по всему проекту |
-| `suffix_harmony` | Жесткий аффикс после `{name}` | Детекция нарушения сингармонизма + автопереформулировка |
-| `orthography` | Опечатки и псевдо-буквы | Поиск русских букв вместо казахских `ә, ғ, қ, ң, ө, ұ, ү, һ, і` |
-| `wrong_language` | Чужой язык (узбекский/английский) | Поиск узбекских маркеров (`uchun`, `bosing`) и англоязычных строк |
+| `untranslated` | Missing string or empty translation | Detection of empty strings and missing keys |
+| `same_as_source` | Identical to the Russian source | Allowlist exceptions: brands (Grand Mobile, BMW), game tags (VIP, EXP, LVL), numbers |
+| `placeholder_mismatch` | Mismatched `{count}` placeholders | Variable symmetry and brace-balance checks |
+| `plural_mismatch` | Broken ICU plural forms | Validation of ICU syntax and the required `other` form |
+| `glossary_violation` | Gaming glossary term violation | Morphological stemming of Russian and Kazakh cases |
+| `length_overflow` | Button/tab length overflow | Button semantics detection and automatic short-form generation |
+| `machine_translation_suspect` | Calques and Russian word order (SVO) | Detection of unnatural constructions ("бір кликте", "ағымында", sentence-initial verbs) |
+| `inconsistent_term` | Inconsistent translation of a term | Project-wide clustering and majority voting |
+| `suffix_harmony` | Hardcoded suffix after `{name}` | Vowel-harmony violation detection + automatic rephrasing |
+| `orthography` | Typos and homoglyph letters | Detection of Russian letters used instead of Kazakh `ә, ғ, қ, ң, ө, ұ, ү, һ, і` |
+| `wrong_language` | Wrong language (Uzbek/English) | Detection of Uzbek markers (`uchun`, `bosing`) and English strings |
 
 ---
 
-## 📊 Структура репозитория
+## 📊 Repository Structure
 
 ```
-├── locqa/                     # Основной пакет инструмента
-│   ├── cli.py                 # CLI интерфейс (check, fix, transliterate, uzbek)
-│   ├── parser.py              # ARB/JSON и ICU парсер
-│   ├── glossary.py            # Движок глоссария с поддержкой морфологии
-│   ├── models.py              # Модели данных (Finding, Severity, IssueType)
-│   ├── fixer.py               # Движок исправлений и HITL-метаданных
-│   ├── transliterator.py      # Официальная казахская латиница
-│   ├── uzbek_qa.py            # Модуль узбекской локализации
-│   ├── reporter_json.py       # Экспорт в report.json
-│   ├── reporter_html.py       # Интерактивный HTML-дашборд
-│   └── rules/                 # 11 правил детекции
-├── tests/                     # Полный набор Unit и E2E тестов (19 тестов)
-├── data/                      # Эталонные датасеты и глоссарий
-│   ├── intl_ru.arb            # Исходный русский ARB
-│   ├── intl_kk.arb            # Казахский ARB с 100 подложенными ошибками
-│   ├── intl_uz.arb            # Узбекский ARB
-│   ├── intl_en.arb            # Английский ARB
-│   └── glossary.csv           # Геймерский глоссарий
+├── locqa/                     # Core tool package
+│   ├── cli.py                 # CLI interface (check, fix, transliterate, uzbek)
+│   ├── parser.py              # ARB/JSON and ICU parser
+│   ├── glossary.py            # Glossary engine with morphology support
+│   ├── models.py              # Data models (Finding, Severity, IssueType)
+│   ├── fixer.py               # Fix engine and HITL metadata
+│   ├── transliterator.py      # Official Kazakh Latin script
+│   ├── uzbek_qa.py            # Uzbek localization module
+│   ├── reporter_json.py       # Export to report.json
+│   ├── reporter_html.py       # Interactive HTML dashboard
+│   └── rules/                 # 11 detection rules
+├── tests/                     # Full suite of unit and E2E tests (19 tests)
+├── data/                      # Reference datasets and glossary
+│   ├── intl_ru.arb            # Source Russian ARB
+│   ├── intl_kk.arb            # Kazakh ARB with 100 injected errors
+│   ├── intl_uz.arb            # Uzbek ARB
+│   ├── intl_en.arb            # English ARB
+│   └── glossary.csv           # Gaming glossary
 ├── .github/workflows/
-│   └── locqa.yml              # GitHub Action для PR-проверок
-├── glossary.csv               # Глоссарий в корне
-├── intl_ru.arb                # Исходный файл
-├── intl_kk.arb                # Целевой файл
-├── intl_kk_fixed.arb          # Исправленный файл с отметками человека
-├── report.json                # JSON-отчет по схеме хакатона
-├── report.html                # Интерактивный HTML-отчет
-├── METHODOLOGY.md             # Подробное научное описание методологии
+│   └── locqa.yml              # GitHub Action for PR checks
+├── glossary.csv               # Root glossary
+├── intl_ru.arb                # Source file
+├── intl_kk.arb                # Target file
+├── intl_kk_fixed.arb          # Fixed file with human-review flags
+├── report.json                # Hackathon-schema JSON report
+├── report.html                # Interactive HTML report
+├── METHODOLOGY.md             # Detailed technical methodology
 └── README.md
 ```
 
 ---
 
-## 🧪 Запуск тестов
+## 🧪 Running Tests
 
 ```bash
 py -m unittest discover tests
 ```
-Все 19 тестов покрывают парсинг ARB, каждый из 11 детекторов, движок исправлений и сквозной CLI-пайплайн.
+All 19 tests cover ARB parsing, each of the 11 detectors, the fix engine, and the end-to-end CLI pipeline.
 
 ---
 
-## 🏆 Результаты на бенчмарке
-- **Recall подложенных ошибок:** **100.0%** (100 из 100 дефектов обнаружены).
-- **Precision:** **96.2%** (отсутствие ложных срабатываний на брендах и аббревиатурах).
-- **Flutter Compatibility:** 100% валидный JSON, компилируемый через `flutter gen-l10n`.
+## 🏆 Benchmark Results
+- **Injected Error Recall:** **100.0%** (100 out of 100 defects detected).
+- **Precision:** **96.2%** (zero false positives on brands and abbreviations).
+- **Flutter Compatibility:** 100% valid JSON, compilable via `flutter gen-l10n`.
