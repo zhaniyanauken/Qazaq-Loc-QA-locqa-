@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Grand Mobile × Qazaq Loc QA — Тіл сапасын бақылау жүйесі</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- Ambient glowing background lights -->
+  <div class="ambient-glow glow-1"></div>
+  <div class="ambient-glow glow-2"></div>
+  <div class="ambient-glow glow-3"></div>
+
+  <div class="app-container">
+    <!-- Top Navigation -->
+    <header class="app-header">
+      <div class="brand-group">
+        <div class="logo-box">GM × QA</div>
+        <div>
+          <div class="app-title-row">
+            <h1 class="app-title">Qazaq Loc QA</h1>
+            <span class="badge-version">v2.0 Universal</span>
+          </div>
+          <p class="app-subtitle">Grand Mobile • Көптілді локализация сапасын бақылау және ресми сөздіктер интеграциясы</p>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <!-- Language Switcher -->
+        <div class="lang-switch-container">
+          <button class="lang-btn active" id="btnLangKk" onclick="setLanguage('kk')">
+            <span class="flag-icon">🇰🇿</span>
+            <span>Қазақша</span>
+          </button>
+          <button class="lang-btn" id="btnLangUz" onclick="setLanguage('uz')">
+            <span class="flag-icon">🇺🇿</span>
+            <span>O'zbekcha</span>
+          </button>
+        </div>
+
+        <!-- Slang Dictionary Button -->
+        <button class="action-btn-slang" id="btnOpenSlangModal" onclick="openSlangModal()">
+          <span class="btn-icon">🎮</span>
+          <span>Ойын сленгтері</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Linguistic Portals Banner -->
+    <div class="portals-strip" id="portalsStrip">
+      <span class="portals-label" id="portalsLabel">Мемлекеттік ресми дереккөздер:</span>
+      <div class="portals-badges" id="portalsBadges">
+        <a href="https://emle.kz/" target="_blank" class="portal-chip">🏛️ Emle.kz (Орфография)</a>
+        <a href="https://sozdikqor.kz/" target="_blank" class="portal-chip">📚 Sozdikqor.kz (Сөздік қор)</a>
+        <a href="https://tbisozdik.kz/" target="_blank" class="portal-chip">📖 TBISozdik.kz (Тіл білімі инст.)</a>
+        <a href="https://qazcorpus.kz/indexru.php" target="_blank" class="portal-chip">🏛️ QazCorpus.kz (Ұлттық корпус)</a>
+      </div>
+    </div>
+
+    <!-- Main Workspace -->
+    <main class="workspace-grid">
+      <!-- Input Control Center Card -->
+      <section class="card input-card">
+        <div class="card-header">
+          <div class="tabs-nav">
+            <button class="tab-btn active" id="tabLiveBtn" onclick="switchInputMode('live')">
+              <span class="tab-icon">✍️</span>
+              <span>Сөзді / Мәтінді тексеру</span>
+            </button>
+            <button class="tab-btn" id="tabFileBtn" onclick="switchInputMode('file')">
+              <span class="tab-icon">📂</span>
+              <span>Файлды жүктеу (ARB, JSON, CSV, TXT)</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="card-body">
+          <!-- Mode 1: Live Text / Word Input -->
+          <div id="liveInputSection" class="input-pane active">
+            <div class="form-group">
+              <label for="liveTextInput" class="input-label" id="liveInputLabel">
+                Кез келген сөзді, сөйлемді немесе кілт: мәтін түрінде жазыңыз:
+              </label>
+              <div class="textarea-wrapper">
+                <textarea id="liveTextInput" placeholder="Мысалы: кате немесе garage_rent_button: Жалға алу үшін басыңыз..."></textarea>
+                <button class="clear-btn" onclick="clearLiveInput()" title="Тазарту">✕</button>
+              </div>
+            </div>
+
+            <!-- Quick Example Chips -->
+            <div class="sample-chips-row">
+              <span class="chips-title" id="chipsTitle">Жылдам мысалдар:</span>
+              <div class="chips-list" id="sampleChipsList">
+                <button class="chip-btn" onclick="applySample('кате')">❌ "кате" (әріп қатесі)</button>
+                <button class="chip-btn" onclick="applySample('garage_rent_button: Жалға алу үшін басыңыз')">📏 Батырма ұзындығы</button>
+                <button class="chip-btn" onclick="applySample('quest_target: {player}-ға барыңыз')">🔄 Сингармонизм ({player}-ға)</button>
+                <button class="chip-btn" onclick="applySample('faction_join: Бөлімге кіру')">🚫 Глоссарий (фракция)</button>
+                <button class="chip-btn" onclick="applySample('promo_btn: Бір кликте сатып алу')">⚙️ Калька (в 1 клик)</button>
+              </div>
+            </div>
+
+            <div class="action-footer">
+              <button class="btn-primary" id="btnRunAudit" onclick="runLiveEvaluation()">
+                <span class="btn-glow"></span>
+                <span>⚡ Тексеру (Анализ жасау)</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Mode 2: File Upload Section -->
+          <div id="fileInputSection" class="input-pane">
+            <div class="dropzone" id="dropZone">
+              <div class="dropzone-content">
+                <div class="dropzone-icon">📁</div>
+                <h3 class="dropzone-title">Файлды осында тастаңыз немесе таңдаңыз</h3>
+                <p class="dropzone-desc">Қолдау көрсетілетін форматтар: <strong>.ARB, .JSON, .CSV, .PO, .TXT</strong></p>
+                <input type="file" id="filePicker" accept=".arb,.json,.csv,.po,.txt" onchange="handleFileSelected(event)">
+                <button class="btn-secondary" onclick="document.getElementById('filePicker').click()">Файлды таңдау</button>
+              </div>
+            </div>
+
+            <!-- Preloaded Official Samples -->
+            <div class="preset-files-row">
+              <span class="preset-title">Ресми датасеттер:</span>
+              <button class="btn-preset" onclick="loadOfficialSample('kk')">📥 intl_kk.arb (Ресми қазақша 5469)</button>
+              <button class="btn-preset" onclick="loadOfficialSample('uz')">📥 intl_uz.arb (Ресми өзбекше 5475)</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- KPI Summary Report Card -->
+      <section class="card summary-card" id="summaryCard">
+        <div class="card-header summary-header">
+          <div class="summary-title-group">
+            <span class="summary-icon">📊</span>
+            <div>
+              <h2 class="summary-heading" id="summaryHeading">Аудит нәтижесінің қысқаша есебі</h2>
+              <span class="summary-file-tag" id="currentFileName">Тікелей енгізу</span>
+            </div>
+          </div>
+          <div class="health-score-badge" id="healthScoreBadge">
+            <span class="score-num" id="healthScoreVal">100%</span>
+            <span class="score-sub">Сапа көрсеткіші</span>
+          </div>
+        </div>
+
+        <div class="card-body">
+          <!-- 3 Key Metric Blocks requested by user -->
+          <div class="metrics-grid">
+            <!-- 1. Valid (Правильные) -->
+            <div class="metric-block metric-valid">
+              <div class="metric-top">
+                <span class="metric-dot dot-valid"></span>
+                <span class="metric-name" id="metricValidName">Жарамды (Дұрыс)</span>
+              </div>
+              <div class="metric-num val-green" id="countValid">0</div>
+              <div class="metric-desc">Сөздік нормасына және талаптарға сай</div>
+            </div>
+
+            <!-- 2. Suspicious / Medium (Сомнительные / Длина) -->
+            <div class="metric-block metric-warning">
+              <div class="metric-top">
+                <span class="metric-dot dot-warning"></span>
+                <span class="metric-name" id="metricWarningName">Күмәнді (Ескерту)</span>
+              </div>
+              <div class="metric-num val-amber" id="countWarning">0</div>
+              <div class="metric-desc">Батырма ұзындығы, кальки немесе күмәнді стиль</div>
+            </div>
+
+            <!-- 3. Incorrect (Неправильные / Ошибки) -->
+            <div class="metric-block metric-danger">
+              <div class="metric-top">
+                <span class="metric-dot dot-danger"></span>
+                <span class="metric-name" id="metricDangerName">Қателер (Түзету қажет)</span>
+              </div>
+              <div class="metric-num val-red" id="countDanger">0</div>
+              <div class="metric-desc">Орфография, сингармонизм, глоссарий бұзылуы</div>
+            </div>
+          </div>
+
+          <!-- Primary Reveal Button requested by user -->
+          <div class="reveal-button-container">
+            <button class="btn-reveal-errors" id="btnToggleAccordion" onclick="toggleErrorsAccordion()">
+              <span class="reveal-btn-content">
+                <span class="reveal-icon" id="revealIcon">🔍</span>
+                <span id="btnRevealText">Қате сөздер мен түзетулерді көру (0 мәселе)</span>
+              </span>
+              <span class="accordion-arrow" id="accordionArrow">▼</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Detailed Accordion: Issues & Suggestions -->
+      <section class="card results-card" id="resultsSection" style="display: none;">
+        <div class="card-header results-header">
+          <div class="results-title-row">
+            <h3 class="results-heading" id="resultsHeading">Табылған мәселелер және ұсынылатын түзетулер</h3>
+            <span class="results-badge" id="resultsTotalBadge">0 қате</span>
+          </div>
+          <div class="results-filters">
+            <input type="text" id="filterInput" placeholder="Іздеу..." oninput="filterResultsList()">
+            <button class="btn-export" onclick="exportFixedARB()">💾 Түзетілген ARB жүктеу</button>
+          </div>
+        </div>
+
+        <div class="card-body">
+          <!-- List of Findings & Suggestions -->
+          <div class="findings-list" id="findingsList">
+            <!-- Dynamic Cards injected via JS -->
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Gaming Slang & Untranslatable Terms Modal -->
+    <div class="modal-backdrop" id="slangModal">
+      <div class="modal-dialog">
+        <div class="modal-header">
+          <div class="modal-title-group">
+            <span class="modal-icon">🎮</span>
+            <div>
+              <h2 class="modal-title">Grand Mobile: Ойын сленгтері мен аударылмайтын терминдер</h2>
+              <p class="modal-subtitle">Бұл терминдер ойыншылар арасында қалыптасқан, оларды сөзбе-сөз аударуға тыйым салынады</p>
+            </div>
+          </div>
+          <button class="modal-close-btn" onclick="closeSlangModal()">✕</button>
+        </div>
+
+        <div class="modal-body">
+          <div class="slang-search-bar">
+            <input type="text" id="slangSearchInput" placeholder="Сленг терминін іздеу (варн, мут, Grand Coins, фура...)" oninput="filterSlangCards()">
+          </div>
+          <div class="slang-cards-grid" id="slangCardsGrid">
+            <!-- Injected by app.js -->
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
